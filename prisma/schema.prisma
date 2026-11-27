@@ -1,0 +1,387 @@
+// Ghostphergear store schema.
+// Local development runs on SQLite. For production switch `provider` to
+// "postgresql", point DATABASE_URL at Postgres and run `npm run db:deploy`.
+// Only portable column types are used (no enums / Json) so both work.
+// All money is stored as integer sen (1 MYR = 100 sen). MYR is the base currency.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  passwordHash   String
+  name           String
+  phone          String?
+  role           String   @default("CUSTOMER") // CUSTOMER | STAFF | ADMIN
+  marketingOptIn Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  sessions    Session[]
+  resetTokens PasswordResetToken[]
+  addresses   Address[]
+  orders      Order[]
+  reviews     Review[]
+}
+
+model Session {
+  id        String   @id // sha256 of the cookie token
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Address {
+  id        String  @id @default(cuid())
+  userId    String
+  label     String?
+  fullName  String
+  phone     String
+  line1     String
+  line2     String?
+  city      String
+  state     String?
+  postcode  String
+  country   String // ISO 3166-1 alpha-2
+  isDefault Boolean @default(false)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  isFeatured  Boolean   @default(false) // shown as a collection on the homepage
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  products    Product[]
+}
+
+model Product {
+  id             String   @id @default(cuid())
+  name           String
+  slug           String   @unique
+  tagline        String?
+  description    String
+  material       String?
+  care           String?
+  fit            String?
+  specs          String? // one "Label: value" per line
+  sizeChart      String? // JSON: { unit, columns: string[], rows: { label, values: string[] }[] }
+  priceSen       Int
+  compareAtSen   Int? // original price when on sale
+  weightGrams    Int      @default(600)
+  status         String   @default("DRAFT") // DRAFT | ACTIVE | ARCHIVED
+  isFeatured     Boolean  @default(false)
+  isBestSeller   Boolean  @default(false)
+  isNewArrival   Boolean  @default(false)
+  seoTitle       String?
+  seoDescription String?
+  categoryId     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  category   Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  images     ProductImage[]
+  variants   ProductVariant[]
+  reviews    Review[]
+  orderItems OrderItem[]
+
+  @@index([status])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  url       String
+  alt       String?
+  sortOrder Int     @default(0)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model ProductVariant {
+  id                String  @id @default(cuid())
+  productId         String
+  sku               String  @unique
+  size              String
+  color             String
+  colorHex          String?
+  stock             Int     @default(0)
+  lowStockThreshold Int     @default(3)
+  priceSen          Int? // overrides product price when set
+  isActive          Boolean @default(true)
+  sortOrder         Int     @default(0)
+  product           Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems        OrderItem[]
+
+  @@unique([productId, size, color])
+  @@index([productId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  userId    String
+  rating    Int
+  title     String?
+  body      String
+  status    String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, userId])
+}
+
+model DiscountCode {
+  id               String    @id @default(cuid())
+  code             String    @unique // stored upper-case
+  description      String?
+  type             String // PERCENT | FIXED
+  value            Int // percent (1-100) or sen
+  minSpendSen      Int       @default(0)
+  maxUses          Int?
+  usedCount        Int       @default(0)
+  perCustomerLimit Int?
+  countries        String? // comma separated ISO codes; empty = all countries
+  startsAt         DateTime?
+  expiresAt        DateTime?
+  isActive         Boolean   @default(true)
+  createdAt        DateTime  @default(now())
+}
+
+model ShippingZone {
+  id        String         @id @default(cuid())
+  name      String
+  countries String // comma separated ISO codes, or "*" for rest of world
+  states    String? // optional comma separated states (e.g. Sabah,Sarawak,Labuan)
+  sortOrder Int            @default(0)
+  isActive  Boolean        @default(true)
+  dutiesMayApply Boolean   @default(false)
+  rates     ShippingRate[]
+}
+
+model ShippingRate {
+  id          String       @id @default(cuid())
+  zoneId      String
+  name        String
+  carrier     String?
+  minWeightG  Int          @default(0)
+  maxWeightG  Int? // null = no upper limit
+  priceSen    Int
+  freeOverSen Int? // free when subtotal after discount >= this
+  etaMinDays  Int
+  etaMaxDays  Int
+  isActive    Boolean      @default(true)
+  sortOrder   Int          @default(0)
+  zone        ShippingZone @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+}
+
+model TaxRule {
+  id               String  @id @default(cuid())
+  name             String
+  country          String // ISO code or "*"
+  state            String?
+  rateBasisPoints  Int // 600 = 6.00%
+  appliesToShipping Boolean @default(false)
+  isActive         Boolean @default(true)
+}
+
+model Currency {
+  code       String   @id // ISO 4217
+  name       String
+  symbol     String
+  rate       Float // units of this currency per 1 MYR (from rate feed)
+  manualRate Float? // admin override; wins over `rate`
+  isEnabled  Boolean  @default(true)
+  sortOrder  Int      @default(0)
+  source     String   @default("seed")
+  updatedAt  DateTime @updatedAt
+}
+
+model Order {
+  id                String    @id @default(cuid())
+  number            String    @unique
+  accessToken       String // lets guests open their own order page
+  idempotencyKey    String    @unique
+  userId            String?
+  email             String
+  phone             String
+  status            String    @default("PENDING_PAYMENT") // PENDING_PAYMENT | PAID | PROCESSING | SHIPPED | DELIVERED | CANCELLED | REFUNDED
+  paymentStatus     String    @default("UNPAID") // UNPAID | PAID | REFUNDED | PARTIALLY_REFUNDED
+  paymentProvider   String    @default("stripe")
+  paymentSessionId  String? // provider checkout session (e.g. Stripe cs_...)
+  subtotalSen       Int
+  discountSen       Int       @default(0)
+  shippingSen       Int
+  taxSen            Int       @default(0)
+  totalSen          Int
+  currency          String    @default("MYR") // currency actually charged
+  displayCurrency   String    @default("MYR") // currency the customer browsed in
+  displayRate       Float     @default(1)
+  discountCode      String?
+  shipName          String
+  shipPhone         String
+  shipLine1         String
+  shipLine2         String?
+  shipCity          String
+  shipState         String?
+  shipPostcode      String
+  shipCountry       String
+  billingSame       Boolean   @default(true)
+  billName          String?
+  billLine1         String?
+  billLine2         String?
+  billCity          String?
+  billState         String?
+  billPostcode      String?
+  billCountry       String?
+  shippingZone      String
+  shippingMethod    String
+  shippingEta       String
+  dutiesMayApply    Boolean   @default(false)
+  trackingCarrier   String?
+  trackingNumber    String?
+  trackingUrl       String?
+  customerNote      String?
+  adminNote         String?
+  stockReleased     Boolean   @default(false)
+  expiresAt         DateTime?
+  paidAt            DateTime?
+  shippedAt         DateTime?
+  deliveredAt       DateTime?
+  cancelledAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  user     User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items    OrderItem[]
+  payments Payment[]
+  events   OrderEvent[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([shipCountry])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id           String          @id @default(cuid())
+  orderId      String
+  productId    String?
+  variantId    String?
+  name         String
+  sku          String
+  size         String
+  color        String
+  image        String?
+  unitPriceSen Int
+  quantity     Int
+  lineTotalSen Int
+  order        Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product      Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variant      ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  orderId     String
+  provider    String // whatsapp (manual) | stripe | hitpay | billplz ...
+  method      String? // e.g. DuitNow QR, bank transfer, card
+  status      String // PENDING | SUCCEEDED | FAILED | REFUNDED
+  amountSen   Int
+  currency    String   @default("MYR")
+  // What the customer actually paid when Stripe Adaptive Pricing converted the price
+  // (e.g. SGD 5123). amountSen/currency stay in MYR, which is what the store receives.
+  presentmentAmount   Int?
+  presentmentCurrency String?
+  reference   String?
+  providerRef String?  @unique
+  note        String?
+  recordedBy  String?
+  createdAt   DateTime @default(now())
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  status    String?
+  message   String
+  isPublic  Boolean  @default(true)
+  actor     String?
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+model CartSnapshot {
+  id               String   @id @default(cuid())
+  email            String?
+  userId           String?
+  items            String // JSON
+  country          String?
+  displayCurrency  String?
+  subtotalSen      Int      @default(0)
+  convertedOrderId String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model NewsletterSubscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  country        String?
+  source         String?
+  createdAt      DateTime  @default(now())
+  unsubscribedAt DateTime?
+}
+
+model ContactMessage {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  subject     String
+  orderNumber String?
+  message     String
+  status      String   @default("NEW") // NEW | READ | ARCHIVED
+  createdAt   DateTime @default(now())
+}
+
+model Setting {
+  key       String   @id
+  value     String // JSON
+  updatedAt DateTime @updatedAt
+}
