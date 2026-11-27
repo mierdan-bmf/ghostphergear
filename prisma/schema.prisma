@@ -1,7 +1,6 @@
 // Ghostphergear store schema.
-// Local development runs on SQLite. For production switch `provider` to
-// "postgresql", point DATABASE_URL at Postgres and run `npm run db:deploy`.
-// Only portable column types are used (no enums / Json) so both work.
+// Runs on Postgres (Neon, connected through Vercel). DATABASE_URL is the pooled
+// connection used by the app; DATABASE_URL_UNPOOLED is the direct one used for migrations.
 // All money is stored as integer sen (1 MYR = 100 sen). MYR is the base currency.
 
 generator client {
@@ -9,8 +8,9 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 model User {

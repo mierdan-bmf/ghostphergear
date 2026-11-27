@@ -2,10 +2,11 @@ import "server-only";
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
+import { put } from "@vercel/blob";
 
-// Image uploads. "local" writes to public/uploads — fine on a VPS or your own
-// machine, but NOT on Vercel (read-only filesystem). For Vercel, implement the
-// same function with Vercel Blob, Supabase Storage or S3 (see docs/DEPLOYMENT.md).
+// Image uploads from the admin.
+// - On Vercel (a Blob store is connected, so BLOB_READ_WRITE_TOKEN is set): saved to Vercel Blob.
+// - Otherwise: saved to public/uploads (your own computer or a VPS).
 
 const ALLOWED: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -13,7 +14,8 @@ const ALLOWED: Record<string, string> = {
   "image/webp": "webp",
   "image/avif": "avif",
 };
-const MAX_BYTES = 8 * 1024 * 1024;
+// Vercel rejects request bodies over 4.5 MB, so keep uploads under that.
+const MAX_BYTES = 4 * 1024 * 1024;
 
 function sniff(buf: Buffer) {
   if (buf[0] === 0xff && buf[1] === 0xd8) return "image/jpeg";
@@ -24,13 +26,18 @@ function sniff(buf: Buffer) {
 }
 
 export async function saveImage(file: File): Promise<string> {
-  if (file.size > MAX_BYTES) throw new Error("Images must be 8 MB or smaller.");
+  if (file.size > MAX_BYTES) throw new Error("Images must be 4 MB or smaller.");
   const buf = Buffer.from(await file.arrayBuffer());
   const type = sniff(buf);
   if (!type || !ALLOWED[type]) throw new Error("Upload a JPG, PNG, WebP or AVIF image.");
-  const driver = process.env.STORAGE_DRIVER || "local";
-  if (driver !== "local") throw new Error(`Storage driver "${driver}" is not implemented yet.`);
   const name = `${randomUUID()}.${ALLOWED[type]}`;
+
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const blob = await put(`products/${name}`, buf, { access: "public", contentType: type });
+    return blob.url;
+  }
+  if (process.env.VERCEL) throw new Error("Image uploads need a Vercel Blob store connected to this project.");
+
   const dir = path.join(process.cwd(), "public", "uploads");
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, name), buf);

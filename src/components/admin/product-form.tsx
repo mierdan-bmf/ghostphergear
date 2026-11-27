@@ -83,7 +83,7 @@ export function ProductForm({ product, categories }: { product?: P; categories: 
           <label className="block">
             <span className="field-label">Upload images</span>
             <input type="file" name="images" accept="image/jpeg,image/png,image/webp,image/avif" multiple className="block w-full text-sm text-chrome file:mr-3 file:border file:border-steel file:bg-forge file:px-3 file:py-2 file:text-bone" />
-            <span className="mt-1 block text-xs text-ash">JPG, PNG, WebP or AVIF up to 8 MB each. Portrait 3:4 works best. Reorder and add alt text after saving.</span>
+            <span className="mt-1 block text-xs text-ash">JPG, PNG, WebP or AVIF up to 4 MB each. Portrait 3:4 works best. Reorder and add alt text after saving.</span>
           </label>
         </Card>
 

@@ -1,29 +1,21 @@
 # Deployment
 
-The app is a standard Next.js 15 app with a Prisma database. Two things change between your computer and the internet:
+The site runs on **Vercel** with a **Neon Postgres** database and **Vercel Blob** for photos uploaded in the admin. All three are free to start and are set up from the Vercel dashboard.
 
-1. **Database:** local development uses a SQLite file. Online you need Postgres.
-2. **Image uploads:** locally they are saved to `public/uploads`. Serverless hosts like Vercel can't save files, so uploads need cloud storage there.
+## Option A: Vercel (how the live site runs)
 
-## Option A — Vercel + Neon/Supabase Postgres (recommended)
+1. Sign in to https://vercel.com with GitHub and import the `ghostphergear` repository. Keep the default settings.
+2. In the project, open **Storage** and create a **Neon** (Postgres) database and a **Blob** store, connecting both to the project. Vercel then adds `DATABASE_URL`, `DATABASE_URL_UNPOOLED` and `BLOB_READ_WRITE_TOKEN` automatically.
+3. Redeploy. Every build runs `prisma migrate deploy`, so the database tables are created and kept up to date.
+4. To work on your computer against the same database, run `npx vercel link` once, then `npx vercel env pull .env`.
+5. Fill the database once with `npm run db:seed`, then create an admin with `npm run admin:create -- you@example.com "a-long-password" "Your name"`.
 
-1. Create a Postgres database (Neon, Supabase, or Vercel Postgres). Copy its connection string.
-2. In `prisma/schema.prisma` change `provider = "sqlite"` to `provider = "postgresql"`.
-3. Delete the `prisma/migrations` folder and create a fresh Postgres migration against the new database:
-   ```powershell
-   $env:DATABASE_URL="postgresql://..."; npx prisma migrate dev --name init
-   ```
-4. Push the project to a private GitHub repository and import it in Vercel.
-5. In Vercel → Settings → Environment Variables, add everything from `.env.example` with real values (`DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`, SMTP, analytics).
-6. Deploy. Then seed once from your computer with the production `DATABASE_URL`:
-   ```powershell
-   $env:DATABASE_URL="postgresql://..."; npm run db:seed
-   npm run admin:create -- you@yourdomain.com "a-long-password" "Your name"
-   ```
-7. **Image uploads:** implement `saveImage()` in `src/lib/storage.ts` with Vercel Blob or Supabase Storage (about 20 lines) and set `STORAGE_DRIVER`. Until then, add product images to `public/images/` in the repository and reference them by path.
-8. **Rate limiting** is in-memory per server instance. On Vercel, swap `src/lib/rate-limit.ts` for a shared store such as Upstash Redis.
+Notes:
 
-Vercel sets the `x-vercel-ip-country` header automatically, which the store uses to suggest a currency.
+- The site address defaults to the project's production domain (`*.vercel.app`). After adding your own domain, set `NEXT_PUBLIC_SITE_URL` to it in Vercel → Settings → Environment Variables and redeploy.
+- Photos in `public/images/` ship with the code. Photos uploaded in the admin go to Vercel Blob (4 MB max each).
+- Rate limiting (admin sign-in, contact form) is in-memory per server instance. That's fine at this size; for more protection, swap `src/lib/rate-limit.ts` for a shared store such as Upstash Redis.
+- Vercel sets the `x-vercel-ip-country` header automatically, which the store uses to suggest a currency.
 
 ## Option B — A VPS (DigitalOcean, Hetzner, a Malaysian host…)
 

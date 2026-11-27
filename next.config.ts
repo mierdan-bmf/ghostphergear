@@ -29,10 +29,21 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// The site's public address. On Vercel it defaults to the project's production
+// domain (e.g. ghostphergear.vercel.app) unless NEXT_PUBLIC_SITE_URL is set.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
-  experimental: { serverActions: { bodySizeLimit: "8mb" } },
+  env: { NEXT_PUBLIC_SITE_URL: siteUrl },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Photos uploaded in the admin are stored on Vercel Blob.
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  },
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

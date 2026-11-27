@@ -14,7 +14,8 @@ Requires Node.js 20+.
 ```powershell
 npm install
 copy .env.example .env      # then edit .env (see below)
-npx prisma migrate dev      # creates the local database and seeds it
+npx prisma migrate deploy   # creates the tables (DATABASE_URL must point at Postgres)
+npm run db:seed
 npm run dev
 ```
 
