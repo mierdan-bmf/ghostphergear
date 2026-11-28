@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { StoreSettings } from "@/lib/settings";
-import { NewsletterForm } from "./newsletter-form";
 import { IconFacebook, IconInstagram, IconTikTok, IconWhatsApp } from "./icons";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -41,10 +40,7 @@ export function Footer({ settings, categories }: { settings: StoreSettings; cate
         <div className="max-w-sm">
           <Image src="/images/logo-bone.png" alt="Ghostphergear" width={761} height={427} className="h-16 w-auto" />
           <p className="wide mt-6 text-[13px]">Forge your shadows</p>
-          <p className="mt-3 text-sm text-ash">Drop alerts and restocks, straight to your inbox. No spam.</p>
-          <div className="mt-5">
-            <NewsletterForm />
-          </div>
+          <p className="mt-3 text-sm text-ash">Follow us for drop dates and restocks.</p>
           {socials.length > 0 && (
             <div className="mt-8 flex gap-4">
               {socials.map(({ href, label, Icon }) => (

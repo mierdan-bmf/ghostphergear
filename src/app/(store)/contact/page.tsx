@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getContent, getSettings } from "@/lib/settings";
-import { ContactForm } from "@/components/contact-form";
 import { Faq } from "@/components/faq";
 import { whatsappLink } from "@/lib/whatsapp";
 import { IconInstagram, IconTikTok, IconFacebook, IconWhatsApp } from "@/components/icons";
@@ -15,11 +14,7 @@ export default async function ContactPage() {
     <div className="container-x pt-10 md:pt-14">
       <h1 className="display text-[clamp(3.5rem,9vw,8rem)]">Contact</h1>
       <div className="mt-12 grid gap-14 md:grid-cols-[1.3fr_1fr]">
-        <div>
-          <h2 className="wide mb-6 text-sm">Send a message</h2>
-          <ContactForm />
-        </div>
-        <aside className="space-y-10 text-sm">
+        <aside className="space-y-10 text-sm md:col-span-2 md:grid md:grid-cols-2 md:gap-10 md:space-y-0">
           {wa && (
             <div>
               <h2 className="eyebrow mb-3">Fastest reply</h2>

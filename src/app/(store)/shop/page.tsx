@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { db } from "@/lib/db";
-import { getActiveProducts, sortSizes } from "@/lib/catalog";
+import { getActiveProducts, getCategories, sortSizes } from "@/lib/catalog";
 import { ProductCard } from "@/components/product-card";
 import { ShopFilters } from "@/components/shop-filters";
 import { Sigil } from "@/components/sigil";
@@ -12,7 +11,7 @@ const PAGE_SIZE = 12;
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const sp = await searchParams;
   const slug = typeof sp.category === "string" ? sp.category : null;
-  const cat = slug ? await db.category.findUnique({ where: { slug } }) : null;
+  const cat = slug ? ((await getCategories()).find((c) => c.slug === slug) ?? null) : null;
   return {
     title: cat ? cat.name : "Shop",
     description: cat?.description ?? "Shop Ghostphergear gym and streetwear. Ships from Malaysia worldwide.",
@@ -28,7 +27,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const [all, categories] = await Promise.all([
     getActiveProducts(),
-    db.category.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" } }),
+    getCategories(),
   ]);
 
   const q = typeof sp.q === "string" ? sp.q.trim().toLowerCase() : "";

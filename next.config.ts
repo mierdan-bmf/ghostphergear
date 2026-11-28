@@ -38,12 +38,7 @@ const siteUrl =
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   env: { NEXT_PUBLIC_SITE_URL: siteUrl },
-  images: {
-    formats: ["image/avif", "image/webp"],
-    // Photos uploaded in the admin are stored on Vercel Blob.
-    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
-  },
-  experimental: { serverActions: { bodySizeLimit: "4mb" } },
+  images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

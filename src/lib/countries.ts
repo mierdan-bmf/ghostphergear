@@ -1,5 +1,5 @@
 // Countries the store can show in address forms. Whether a country can actually
-// be shipped to is decided by the shipping zones configured in the admin.
+// be shipped to is decided when you confirm the order on WhatsApp.
 
 export const COUNTRY_CODES = [
   "MY", "SG", "BN", "TH", "ID", "PH", "VN", "KH", "LA", "MM",

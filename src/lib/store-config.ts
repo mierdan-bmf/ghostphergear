@@ -1,0 +1,99 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Ghostphergear store settings. Everything the site shows about the product,
+// prices, stock, shipping and contact details lives in this one file.
+// Change a value here, push to GitHub, and Vercel updates the live site.
+// Money is in sen: RM 100 = 10000.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const STORE = {
+  businessName: "Ghostphergear",
+  businessAddress: "Malaysia",
+  supportEmail: "",
+  supportPhone: "",
+  supportHours: "Mon–Fri, 10:00–18:00 (GMT+8)",
+  whatsappNumber: "60135233556", // digits with country code
+  instagramUrl: "https://www.instagram.com/ghostpher.gear",
+  instagramHandle: "ghostpher.gear",
+  tiktokUrl: "https://www.tiktok.com/@ghostpher.gear",
+  facebookUrl: "",
+};
+
+// Shipping, shown on the product page. Pre-orders are confirmed on WhatsApp.
+export const SHIPPING = {
+  malaysiaSen: 0, // 0 = free
+  internationalSen: 1500, // RM 15
+};
+
+export const CATEGORIES = [
+  {
+    id: "bottoms",
+    name: "Bottoms",
+    slug: "bottoms",
+    description: "Wide-leg sweatpants with original Ghostphergear artwork.",
+    image: "/images/campaign-ivy-stride.jpg",
+    isFeatured: true,
+  },
+];
+
+const sizeChart = {
+  unit: "cm",
+  columns: ["M", "L", "XL"],
+  rows: [
+    { label: "Length", values: ["102", "104", "106"] },
+    { label: "Waist", values: ["70", "73", "76"] },
+    { label: "Hip", values: ["99", "103", "107"] },
+    { label: "Leg opening", values: ["57", "58", "59"] },
+  ],
+};
+
+export const PRODUCTS = [
+  {
+    id: "infernal-chaos",
+    slug: "infernal-chaos-wide-leg-sweatpants",
+    name: "Infernal Chaos Wide-Leg Sweatpants",
+    tagline: "Forge your shadows. Haunt the weights. Unleash your spirit.",
+    description:
+      "The first Ghostphergear piece. Black wide-leg sweatpants with chrome-white sigil artwork wrapping the front, hip and back, layered over a grey underprint. An elastic waistband with drawcord keeps them in place under load, and a pocket at the back holds your keys and card through a session.",
+    fit: "Wide, straight leg with a relaxed drop. See the size guide for measurements.",
+    material: null as string | null, // e.g. "100% cotton fleece, 350gsm"
+    care: null as string | null, // e.g. "Cold wash inside out. Don't tumble dry."
+    specs: "Colour: Black\nWaistband: Elastic with drawcord\nPockets: Zip pocket at the back\nPrint: Front leg, side hip and back leg\nLogo: Ghostphergear wordmark on the front",
+    sizeChart,
+    priceSen: 10000, // RM 100
+    compareAtSen: null as number | null, // a crossed-out "was" price, or null
+    isFeatured: true,
+    isBestSeller: false,
+    isNewArrival: true,
+    seoTitle: "Infernal Chaos Wide-Leg Sweatpants",
+    seoDescription: "Black wide-leg sweatpants with chrome sigil artwork. Ghostphergear Collection 01 — Infernal Chaos. Ships from Malaysia worldwide.",
+    categoryId: "bottoms",
+    createdAt: new Date("2026-11-27"),
+    images: [
+      { url: "/images/product-infernal-front.jpg", alt: "Infernal Chaos sweatpants, front" },
+      { url: "/images/product-infernal-back.jpg", alt: "Infernal Chaos sweatpants, back with zip pocket" },
+      { url: "/images/campaign-ivy-front.jpg", alt: "Worn from a low angle against dark leaves" },
+      { url: "/images/campaign-ivy-lowangle.jpg", alt: "Side print detail, worn" },
+      { url: "/images/campaign-ivy-stride.jpg", alt: "Front and hip prints in motion" },
+      { url: "/images/street-stairs-1.jpg", alt: "Worn on a stairwell with white sneakers" },
+      { url: "/images/gym-stance.jpg", alt: "Worn in the gym, front print" },
+      { url: "/images/gym-mirror-duo.jpg", alt: "Two lifters wearing the sweatpants, mirror shot" },
+    ],
+    // stock: how many are left in each size (0 = sold out)
+    variants: [
+      { size: "M", color: "Black", colorHex: "#0A0A0A", stock: 10, sku: "GPG-IC-PNT-BLK-M" },
+      { size: "L", color: "Black", colorHex: "#0A0A0A", stock: 10, sku: "GPG-IC-PNT-BLK-L" },
+      { size: "XL", color: "Black", colorHex: "#0A0A0A", stock: 10, sku: "GPG-IC-PNT-BLK-XL" },
+    ],
+  },
+];
+
+// Currencies shown as estimates (prices are always charged in MYR).
+// Rates refresh daily from the European Central Bank; these are the fallback.
+export const CURRENCIES = [
+  { code: "MYR", name: "Malaysian Ringgit", symbol: "RM", rate: 1 },
+  { code: "SGD", name: "Singapore Dollar", symbol: "S$", rate: 0.31341 },
+  { code: "USD", name: "US Dollar", symbol: "US$", rate: 0.24286 },
+  { code: "GBP", name: "British Pound", symbol: "£", rate: 0.18534 },
+  { code: "AUD", name: "Australian Dollar", symbol: "A$", rate: 0.36601 },
+  { code: "EUR", name: "Euro", symbol: "€", rate: 0.22129 },
+];

@@ -1,41 +1,36 @@
-import "server-only";
-import { db } from "./db";
-import { safeJson } from "./utils";
-
-export const productInclude = {
-  images: { orderBy: { sortOrder: "asc" as const } },
-  variants: { where: { isActive: true }, orderBy: { sortOrder: "asc" as const } },
-  category: true,
-};
-
-export type CatalogProduct = Awaited<ReturnType<typeof getActiveProducts>>[number];
-
-export async function getActiveProducts() {
-  const products = await db.product.findMany({
-    where: { status: "ACTIVE" },
-    include: { ...productInclude, reviews: { where: { status: "APPROVED" }, select: { rating: true } } },
-    orderBy: { createdAt: "desc" },
-  });
-  return products.map(withDerived);
-}
-
-export function withDerived<
-  T extends { variants: { stock: number; size: string; color: string; colorHex: string | null }[]; reviews?: { rating: number }[]; createdAt: Date },
->(p: T) {
-  const stock = p.variants.reduce((s, v) => s + Math.max(0, v.stock), 0);
-  const sizes = [...new Set(p.variants.map((v) => v.size))];
-  const colors = [...new Map(p.variants.map((v) => [v.color, { name: v.color, hex: v.colorHex }])).values()];
-  const ratings = p.reviews ?? [];
-  const avgRating = ratings.length ? ratings.reduce((s, r) => s + r.rating, 0) / ratings.length : null;
-  return { ...p, stock, inStock: stock > 0, sizes, colors, avgRating, reviewCount: ratings.length };
-}
+import { CATEGORIES, PRODUCTS } from "./store-config";
 
 export type SizeChart = { unit: string; columns: string[]; rows: { label: string; values: string[] }[] };
 
-export function parseSizeChart(raw: string | null | undefined) {
-  const chart = safeJson<SizeChart | null>(raw, null);
-  if (!chart || !Array.isArray(chart.columns) || !Array.isArray(chart.rows)) return null;
-  return chart;
+function build(p: (typeof PRODUCTS)[number]) {
+  const category = CATEGORIES.find((c) => c.id === p.categoryId) ?? null;
+  const images = p.images.map((img, i) => ({ id: `${p.id}-img-${i}`, url: img.url, alt: img.alt as string | null, sortOrder: i }));
+  const variants = p.variants.map((v) => ({
+    ...v,
+    id: v.sku,
+    colorHex: v.colorHex as string | null,
+    priceSen: null as number | null,
+    lowStockThreshold: 3,
+  }));
+  const stock = variants.reduce((s, v) => s + Math.max(0, v.stock), 0);
+  const sizes = [...new Set(variants.map((v) => v.size))];
+  const colors = [...new Map(variants.map((v) => [v.color, { name: v.color, hex: v.colorHex }])).values()];
+  return { ...p, category, images, variants, stock, inStock: stock > 0, sizes, colors };
+}
+
+export type CatalogProduct = ReturnType<typeof build>;
+
+export async function getActiveProducts(): Promise<CatalogProduct[]> {
+  return PRODUCTS.map(build);
+}
+
+export async function getProduct(slug: string): Promise<CatalogProduct | null> {
+  const p = PRODUCTS.find((x) => x.slug === slug);
+  return p ? build(p) : null;
+}
+
+export async function getCategories() {
+  return CATEGORIES;
 }
 
 export function parseSpecs(raw: string | null | undefined) {

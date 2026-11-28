@@ -3,16 +3,14 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getCurrencyContext } from "@/lib/store-data";
 import { getContent, getSettings } from "@/lib/settings";
-import { getCurrentUser } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { getCategories } from "@/lib/catalog";
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
-  const [{ currencies, currencyCode }, content, settings, user, categories] = await Promise.all([
+  const [{ currencies, currencyCode }, content, settings, categories] = await Promise.all([
     getCurrencyContext(),
     getContent(),
     getSettings(),
-    getCurrentUser(),
-    db.category.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" }, select: { name: true, slug: true } }),
+    getCategories(),
   ]);
   return (
     <StoreProvider currencies={currencies} initialCurrency={currencyCode}>
@@ -22,7 +20,6 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <Header
         promo={content.promoBar.enabled ? content.promoBar : null}
         categories={categories}
-        isAdmin={user?.role === "ADMIN" || user?.role === "STAFF"}
       />
       <main id="main" className="min-h-[60vh]">
         {children}

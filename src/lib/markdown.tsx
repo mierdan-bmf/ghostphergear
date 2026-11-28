@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Tiny, safe markdown subset for admin-edited text (policies). Supports
+// Tiny, safe markdown subset for policy text. Supports
 // ## headings, - lists, > notes, **bold** and paragraphs. No raw HTML.
 function inline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>

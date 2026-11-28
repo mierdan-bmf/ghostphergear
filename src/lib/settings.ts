@@ -1,8 +1,7 @@
 import { cache } from "react";
-import { db } from "./db";
-import { safeJson } from "./utils";
+import { STORE } from "./store-config";
 
-// Everything here is editable from Admin → Settings / Content / Policies.
+// Site text: homepage, About, FAQ and policies. Contact details come from store-config.ts.
 // Values in square brackets are placeholders that must be replaced before launch.
 
 export type StoreSettings = {
@@ -12,7 +11,7 @@ export type StoreSettings = {
   supportPhone: string;
   supportHours: string;
   // Every order is placed on the site and sent to this WhatsApp number; you reply with
-  // payment details and record the payment in Admin → Orders.
+  // payment details.
   whatsappNumber: string; // digits with country code, e.g. 60123456789
   whatsappHoldHours: number; // how long unpaid orders keep their stock reserved
   paymentInstructions: string; // shown on the order page after an order is placed
@@ -246,36 +245,20 @@ Nothing in these terms limits your rights under the Consumer Protection Act 1999
 These terms are governed by the laws of Malaysia.`,
 };
 
-async function readSetting<T>(key: string, fallback: T): Promise<T> {
-  const row = await db.setting.findUnique({ where: { key } });
-  if (!row) return fallback;
-  const parsed = safeJson<Partial<T>>(row.value, {});
-  if (Array.isArray(fallback)) return (parsed as T) ?? fallback;
-  return { ...fallback, ...parsed };
-}
+export const getSettings = cache(async (): Promise<StoreSettings> => ({ ...DEFAULT_SETTINGS, ...STORE }));
 
-export const getSettings = cache(async () => {
-  const s = await readSetting<StoreSettings>("store", DEFAULT_SETTINGS);
-  return { ...s, launch: { ...DEFAULT_SETTINGS.launch, ...(s.launch || {}) } };
-});
+export const getContent = cache(async () => DEFAULT_CONTENT);
 
-export const getContent = cache(async () => {
-  const c = await readSetting<SiteContent>("content", DEFAULT_CONTENT);
+export const getPolicies = cache(async (): Promise<Policies> => {
+  const fill = (t: string) =>
+    t
+      .replaceAll("[support email]", STORE.supportEmail)
+      .replaceAll("or use our contact form", "or message us on WhatsApp")
+      .replaceAll("tracking number to your order page and email it to you", "tracking number and send it to you on WhatsApp");
   return {
-    ...c,
-    promoBar: { ...DEFAULT_CONTENT.promoBar, ...c.promoBar },
-    hero: { ...DEFAULT_CONTENT.hero, ...c.hero },
-    campaign: { ...DEFAULT_CONTENT.campaign, ...c.campaign },
-    story: { ...DEFAULT_CONTENT.story, ...c.story },
-    about: { ...DEFAULT_CONTENT.about, ...c.about },
-    pillars: c.pillars?.length ? c.pillars : DEFAULT_CONTENT.pillars,
-    faq: c.faq?.length ? c.faq : DEFAULT_CONTENT.faq,
+    shipping: fill(DEFAULT_POLICIES.shipping),
+    returns: fill(DEFAULT_POLICIES.returns),
+    privacy: fill(DEFAULT_POLICIES.privacy),
+    terms: fill(DEFAULT_POLICIES.terms),
   };
 });
-
-export const getPolicies = cache(async () => readSetting<Policies>("policies", DEFAULT_POLICIES));
-
-export async function saveSetting(key: "store" | "content" | "policies", value: unknown) {
-  const json = JSON.stringify(value);
-  await db.setting.upsert({ where: { key }, update: { value: json }, create: { key, value: json } });
-}

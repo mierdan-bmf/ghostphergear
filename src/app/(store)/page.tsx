@@ -1,27 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getContent, getSettings } from "@/lib/settings";
-import { getActiveProducts } from "@/lib/catalog";
-import { db } from "@/lib/db";
+import { getActiveProducts, getCategories } from "@/lib/catalog";
 import { ProductCard } from "@/components/product-card";
 import { Price } from "@/components/store-provider";
-import { NewsletterForm } from "@/components/newsletter-form";
 import { Sigil } from "@/components/sigil";
-import { IconArrow, IconInstagram } from "@/components/icons";
+import { IconArrow, IconInstagram, IconWhatsApp } from "@/components/icons";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export default async function HomePage() {
-  const [content, settings, products, collections, reviews] = await Promise.all([
-    getContent(),
-    getSettings(),
-    getActiveProducts(),
-    db.category.findMany({ where: { isActive: true, isFeatured: true }, orderBy: { sortOrder: "asc" } }),
-    db.review.findMany({
-      where: { status: "APPROVED", rating: { gte: 4 } },
-      include: { user: { select: { name: true } }, product: { select: { name: true, slug: true } } },
-      orderBy: { createdAt: "desc" },
-      take: 6,
-    }),
-  ]);
+  const [content, settings, products, allCategories] = await Promise.all([getContent(), getSettings(), getActiveProducts(), getCategories()]);
+  const collections = allCategories.filter((c) => c.isFeatured);
   const { hero, campaign, story, pillars } = content;
   const featured = products.find((p) => p.isFeatured) ?? products[0];
   const newArrivals = products.filter((p) => p.isNewArrival);
@@ -258,29 +247,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* REVIEWS — real, approved reviews only */}
-      {reviews.length > 0 && (
-        <section className="container-x py-20 md:py-28" aria-labelledby="reviews-title">
-          <h2 id="reviews-title" className="display mb-10 text-5xl md:text-6xl">
-            From the floor
-          </h2>
-          <div className="grid gap-3 md:grid-cols-3">
-            {reviews.map((r) => (
-              <figure key={r.id} className="panel flex flex-col p-6">
-                <p className="font-mono text-sm tracking-widest text-bone" aria-label={`${r.rating} out of 5`}>
-                  {"■".repeat(r.rating)}
-                  <span className="text-steel">{"■".repeat(5 - r.rating)}</span>
-                </p>
-                {r.title && <p className="mt-4 font-semibold">{r.title}</p>}
-                <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-chrome">“{r.body}”</blockquote>
-                <figcaption className="mt-5 font-mono text-[11px] uppercase tracking-wider text-ash">
-                  {r.user.name.split(" ")[0]} · <Link href={`/products/${r.product.slug}`} className="link">{r.product.name}</Link>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* LOOKBOOK / SOCIAL */}
       <section className="container-x py-20 md:py-28" aria-labelledby="social-title">
@@ -312,15 +278,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* NEWSLETTER */}
+      {/* WHATSAPP */}
       <section className="container-x">
         <div className="grain relative grid gap-8 border border-steel bg-iron px-6 py-14 md:grid-cols-2 md:items-end md:px-14 md:py-20">
           <div>
-            <p className="eyebrow">Newsletter</p>
-            <h2 className="display mt-4 text-5xl md:text-7xl">Hear it first</h2>
-            <p className="mt-4 max-w-sm text-sm text-chrome">Drops sell through in small runs. Get the date before everyone else.</p>
+            <p className="eyebrow">Questions?</p>
+            <h2 className="display mt-4 text-5xl md:text-7xl">Talk to us</h2>
+            <p className="mt-4 max-w-sm text-sm text-chrome">Sizing, shipping or pre-orders: message us on WhatsApp and we&apos;ll reply.</p>
           </div>
-          <NewsletterForm source="home" large />
+          {settings.whatsappNumber && (
+            <a href={whatsappLink(settings.whatsappNumber, "Hi Ghostphergear, ") ?? undefined} target="_blank" rel="noopener noreferrer" className="btn btn-primary self-end md:justify-self-end">
+              <IconWhatsApp size={18} /> WhatsApp us
+            </a>
+          )}
         </div>
       </section>
     </>

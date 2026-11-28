@@ -5,13 +5,12 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useStore } from "./store-provider";
-import { IconMenu, IconSearch, IconUser, IconX } from "./icons";
+import { IconMenu, IconSearch, IconX } from "./icons";
 import { cn } from "@/lib/utils";
 
 type Props = {
   promo: { text: string; href: string } | null;
   categories: { name: string; slug: string }[];
-  isAdmin: boolean;
 };
 
 export function CurrencySelect({ className }: { className?: string }) {
@@ -37,7 +36,7 @@ export function CurrencySelect({ className }: { className?: string }) {
   );
 }
 
-export function Header({ promo, categories, isAdmin }: Props) {
+export function Header({ promo, categories }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -111,11 +110,6 @@ export function Header({ promo, categories, isAdmin }: Props) {
             <button className="p-2 text-chrome hover:text-bone" aria-label="Search" onClick={() => setSearchOpen((v) => !v)}>
               <IconSearch />
             </button>
-            {isAdmin && (
-              <Link href="/admin" className="hidden p-2 text-chrome hover:text-bone sm:block" aria-label="Admin">
-                <IconUser />
-              </Link>
-            )}
           </div>
         </div>
 
@@ -162,11 +156,6 @@ export function Header({ promo, categories, isAdmin }: Props) {
                     {n.label}
                   </Link>
                 ),
-              )}
-              {isAdmin && (
-                <Link href="/admin" className="eyebrow px-5 py-4 text-chrome">
-                  Admin dashboard
-                </Link>
               )}
             </nav>
             <div className="mt-auto flex items-center justify-between border-t border-steel px-5 py-4">

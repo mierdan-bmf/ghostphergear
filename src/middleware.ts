@@ -1,21 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-
 export function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl;
-  const hasSession = Boolean(req.cookies.get("gpg_session")?.value);
-
-  // Fast redirect for signed-out visitors. Real authorisation happens on the
-  // server in every page and action (requireAdmin).
-  // Only the admin needs signing in; customers check out as guests.
-  const protectedPath = pathname.startsWith("/admin");
-  if (protectedPath && !hasSession) {
-    const url = req.nextUrl.clone();
-    url.pathname = "/account/login";
-    url.search = `?next=${encodeURIComponent(pathname)}`;
-    return NextResponse.redirect(url);
-  }
-
   const res = NextResponse.next();
   // Remember the visitor's country (from the host's geo header) to suggest a currency.
   if (!req.cookies.get("gpg_country")) {
@@ -28,5 +13,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|api/|images/|media/|uploads/|favicon|icon|apple-icon|og\.jpg|robots\.txt|sitemap\.xml).*)"],
+  matcher: ["/((?!_next/|api/|images/|media/|favicon|icon|apple-icon|og\\.jpg|robots\\.txt|sitemap\\.xml).*)"],
 };
