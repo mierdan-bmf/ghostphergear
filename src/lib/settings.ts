@@ -211,7 +211,7 @@ Approved refunds are made by bank transfer within 7 business days.`,
   privacy: `This policy explains how Ghostphergear ("we") collects and uses personal data, in line with Malaysia's Personal Data Protection Act 2010 (PDPA).
 
 ## What we collect
-When you order or contact us, we collect the details you give us: your name, phone number, email, delivery address and the messages you send us. If you accept cookies, we may also collect anonymous browsing data through analytics tools.
+When you order or contact us, we collect the details you give us: your name, phone number, email, delivery address and the messages you send us. We count visits with Vercel Web Analytics, which is anonymous and uses no cookies. If you accept cookies, we may also collect browsing data through other analytics tools.
 
 ## Why we collect it
 To confirm and deliver your order, reply to your questions, and improve the website.

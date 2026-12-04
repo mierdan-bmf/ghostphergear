@@ -66,9 +66,14 @@ export const PRODUCTS = [
     description:
       "The first Ghostphergear piece. Black wide-leg sweatpants with chrome-white sigil artwork wrapping the front, hip and back, layered over a grey underprint. An elastic waistband with drawcord keeps them in place under load, and a pocket at the back holds your keys and card through a session.",
     fit: "Wide, straight leg with a relaxed drop. See the size guide for measurements.",
-    material: null as string | null, // e.g. "100% cotton fleece, 350gsm"
-    care: null as string | null, // e.g. "Cold wash inside out. Don't tumble dry."
-    specs: "Colour: Black\nWaistband: Elastic with drawcord\nPockets: Zip pocket at the back\nPrint: Front leg, side hip and back leg\nLogo: Ghostphergear wordmark on the front",
+    material: "95% performance polyester, 5% cotton." as string | null,
+    care: [
+      "Machine wash cold (30°C).",
+      "Air dry only. Don't tumble dry: synthetic fibres can shrink.",
+      "Don't iron the print. If needed, use a cool iron, inside out only.",
+      "Don't bleach.",
+    ].join("\n") as string | null,
+    specs: "Colour: Black\nStyle: Streetwear\nFabric: 95% polyester, 5% cotton\nWaistband: Elastic with drawcord\nPockets: Zip pocket at the back\nPrint: Front leg, side hip and back leg\nLogo: Ghostphergear wordmark on the front",
     sizeChart,
     priceSen: 10000, // RM 100
     compareAtSen: null as number | null, // a crossed-out "was" price, or null
