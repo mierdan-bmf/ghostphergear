@@ -30,9 +30,20 @@ export const LAUNCH = {
 };
 
 // Shipping, shown on the product page. Pre-orders are confirmed on WhatsApp.
+// Overseas prices are PER PAIR (one pair packed is about 0.8–1 kg). Each is set above
+// the highest budget-courier rate found for 1 kg (Pos Malaysia / Ninja Van / J&T via
+// EasyParcel, Dec 2026) plus a buffer for packaging and surcharges, so you never lose
+// on postage. Rate found → charged:
 export const SHIPPING = {
   malaysiaSen: 0, // 0 = free
-  internationalSen: 1500, // RM 15
+  international: [
+    { region: "Singapore", priceSen: 4500 }, // RM 20–36 → RM 45
+    { region: "Brunei & rest of Southeast Asia", priceSen: 6500 }, // RM 40–55 → RM 65
+    { region: "Australia, New Zealand & East Asia", priceSen: 11000 }, // RM 65–95 → RM 110
+    { region: "UK & Europe", priceSen: 12500 }, // RM 95–110 → RM 125
+    { region: "USA & Canada", priceSen: 16000 }, // RM 110–145 → RM 160
+    { region: "Rest of world", priceSen: 18000 }, // not well covered → RM 180
+  ],
 };
 
 export const CATEGORIES = [

@@ -172,7 +172,7 @@ export const DEFAULT_POLICIES: Policies = {
 We ship from Malaysia to Malaysia and worldwide. If you're not sure whether we deliver to your country, ask us on WhatsApp before ordering.
 
 ## Shipping costs
-Shipping is free within Malaysia. Orders outside Malaysia are charged a flat shipping fee, shown on the product page and confirmed with you before payment.
+Shipping is free within Malaysia. Orders outside Malaysia are charged a shipping fee per item by region, shown on the product page and confirmed with you before payment.
 
 ## Processing time
 Orders are packed within 3 business days after payment is confirmed. Orders are not shipped until payment is confirmed.

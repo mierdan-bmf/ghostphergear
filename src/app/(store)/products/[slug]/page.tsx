@@ -44,7 +44,10 @@ export default async function ProductPage({ params }: { params: Params }) {
     .slice(0, 4);
 
   const fmt = (sen: number) => `RM ${(sen / 100).toFixed(sen % 100 ? 2 : 0)}`;
-  const shippingSummary = `Malaysia: ${SHIPPING.malaysiaSen === 0 ? "free" : fmt(SHIPPING.malaysiaSen)}. Other countries: ${fmt(SHIPPING.internationalSen)}.`;
+  const shippingSummary = [
+    `Malaysia: ${SHIPPING.malaysiaSen === 0 ? "free" : fmt(SHIPPING.malaysiaSen)}`,
+    ...SHIPPING.international.map((r) => `${r.region}: ${fmt(r.priceSen)} per pair`),
+  ].join("\n");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -72,7 +75,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     { title: "Care", body: product.care },
     {
       title: "Shipping and returns",
-      body: `${shippingSummary} Orders ship from Malaysia once payment is confirmed. International orders may be charged import duties by the destination country.`,
+      body: `${shippingSummary}\n\nOrders ship from Malaysia once payment is confirmed. International orders may be charged import duties by the destination country.`,
       links: [
         { href: "/policies/shipping", label: "Shipping policy" },
         { href: "/policies/returns", label: "Returns policy" },
