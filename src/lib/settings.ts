@@ -166,7 +166,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   ],
 };
 
-// {email} and {whatsapp} are filled in from store-config.ts.
+// {whatsapp} is filled in from store-config.ts.
 export const DEFAULT_POLICIES: Policies = {
   shipping: `## Where we ship
 We ship from Malaysia to Malaysia and worldwide. If you're not sure whether we deliver to your country, ask us on WhatsApp before ordering.
@@ -187,7 +187,7 @@ When your order ships, we send you the tracking number on WhatsApp.
 Orders shipped outside Malaysia may be charged import duties, customs fees or local taxes by the destination country. These charges are not included in our prices and are paid by the customer.
 
 ## Lost or damaged parcels
-Contact us within 7 days of the expected delivery date at {email} or on WhatsApp at {whatsapp}, and we'll work with the courier to sort it out.`,
+Contact us within 7 days of the expected delivery date on WhatsApp at {whatsapp}, and we'll work with the courier to sort it out.`,
   returns: `## Size exchanges
 If your size isn't right, you can exchange it for another size within 7 days of delivery, subject to stock.
 
@@ -198,7 +198,7 @@ Items must be unworn, unwashed, and returned with their original tags and packag
 We don't offer refunds for change of mind. Please check the size guide before ordering, or message us if you're unsure.
 
 ## How to start an exchange
-Message us on WhatsApp at {whatsapp} or email {email} with your name, order details and the size you'd like. We'll reply with instructions.
+Message us on WhatsApp at {whatsapp} with your name, order details and the size you'd like. We'll reply with instructions.
 
 ## Return shipping
 The customer pays the cost of sending the item back and of sending the new size, unless the item is faulty or we sent the wrong item.
@@ -223,15 +223,15 @@ Couriers, so they can deliver your order. We don't sell your personal data.
 Orders and questions are handled through WhatsApp and our social media accounts, which are run by their own companies under their own privacy policies.
 
 ## Your rights
-You can ask to see, correct or delete your personal data at any time by contacting {email}.
+You can ask to see, correct or delete your personal data at any time by messaging us on WhatsApp at {whatsapp}.
 
 ## Retention
 We keep order records for as long as needed for accounting and to handle exchanges, and other data only as long as needed.
 
 ## Contact
-Ghostphergear, {email}, WhatsApp {whatsapp}.`,
+Ghostphergear, WhatsApp {whatsapp}.`,
   terms: `## About us
-This website is run by Ghostphergear, a Malaysian clothing brand. Contact: {email}, WhatsApp {whatsapp}.
+This website is run by Ghostphergear, a Malaysian clothing brand. Contact: WhatsApp {whatsapp}.
 
 ## Orders
 Orders are confirmed with us directly on WhatsApp. An order is accepted once we confirm it and receive payment. We may cancel an order if an item is unavailable or priced in error, with a full refund of any payment made.
@@ -261,7 +261,7 @@ export const getContent = cache(async () => DEFAULT_CONTENT);
 
 export const getPolicies = cache(async (): Promise<Policies> => {
   const wa = STORE.whatsappNumber.startsWith("60") ? `+60 ${STORE.whatsappNumber.slice(2)}` : `+${STORE.whatsappNumber}`;
-  const fill = (t: string) => t.replaceAll("{email}", STORE.supportEmail).replaceAll("{whatsapp}", wa);
+  const fill = (t: string) => t.replaceAll("{whatsapp}", wa);
   return {
     shipping: fill(DEFAULT_POLICIES.shipping),
     returns: fill(DEFAULT_POLICIES.returns),

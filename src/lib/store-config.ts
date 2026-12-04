@@ -8,7 +8,7 @@
 export const STORE = {
   businessName: "Ghostphergear",
   businessAddress: "Malaysia",
-  supportEmail: "",
+  supportEmail: "", // leave empty to hide email on the site
   supportPhone: "",
   supportHours: "Mon–Fri, 10:00–18:00 (GMT+8)",
   whatsappNumber: "601153111215", // digits with country code (011-5311 1215)
