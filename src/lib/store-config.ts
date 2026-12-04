@@ -36,6 +36,9 @@ export const LAUNCH = {
 // on postage. Rate found → charged:
 export const SHIPPING = {
   malaysiaSen: 0, // 0 = free
+  // true: the site says overseas shipping is quoted on WhatsApp and hides the
+  // prices below. Keep them as your guide when quoting. false: show them.
+  quoteInternational: true,
   international: [
     { region: "Singapore", priceSen: 4500 }, // RM 20–36 → RM 45
     { region: "Brunei & rest of Southeast Asia", priceSen: 6500 }, // RM 40–55 → RM 65

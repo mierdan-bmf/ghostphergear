@@ -46,7 +46,9 @@ export default async function ProductPage({ params }: { params: Params }) {
   const fmt = (sen: number) => `RM ${(sen / 100).toFixed(sen % 100 ? 2 : 0)}`;
   const shippingSummary = [
     `Malaysia: ${SHIPPING.malaysiaSen === 0 ? "free" : fmt(SHIPPING.malaysiaSen)}`,
-    ...SHIPPING.international.map((r) => `${r.region}: ${fmt(r.priceSen)} per pair`),
+    ...(SHIPPING.quoteInternational
+      ? ["Outside Malaysia: shipping is quoted on WhatsApp for your country before you pay"]
+      : SHIPPING.international.map((r) => `${r.region}: ${fmt(r.priceSen)} per pair`)),
   ].join("\n");
 
   const jsonLd = {
