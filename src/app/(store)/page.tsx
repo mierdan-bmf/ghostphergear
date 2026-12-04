@@ -19,10 +19,15 @@ export default async function HomePage() {
   const newArrivals = products.filter((p) => p.isNewArrival);
   const bestSellers = products.filter((p) => p.isBestSeller);
   const lookbook = ["/images/street-stairs-1.jpg", "/images/campaign-ivy-stride.jpg", "/images/street-stairs-3.jpg", "/images/campaign-ivy-side.jpg"];
-  const gymShots = [
+  // "Haunt the weights" photos. pos = which part of the photo stays in view when cropped.
+  const gymShots: { src: string; alt: string; pos?: string }[] = [
+    { src: "/images/street-night-rooftop.jpg", alt: "Infernal Chaos sweatpants worn on a rooftop at night, cap in hand" },
     { src: "/images/gym-stance.jpg", alt: "Infernal Chaos sweatpants worn in the gym, hands on hips" },
+    { src: "/images/street-night-wall.jpg", alt: "Front print and wordmark against a concrete wall", pos: "0% 50%" },
     { src: "/images/gym-mirror-duo.jpg", alt: "Two lifters in Infernal Chaos sweatpants, mirror shot" },
+    { src: "/images/street-night-back.jpg", alt: "Wordmark and leg print, worn on a rooftop at night" },
     { src: "/images/gym-curls.jpg", alt: "Infernal Chaos sweatpants worn between sets at the dumbbell rack" },
+    { src: "/images/street-night-motion.jpg", alt: "Leg print in motion at night" },
     { src: "/images/gym-flex.jpg", alt: "Front sigil print on the leg, worn in the gym" },
     { src: "/images/gym-side.jpg", alt: "Side view of the sweatpants at the dumbbell rack" },
   ];
@@ -194,7 +199,7 @@ export default async function HomePage() {
       <section className="container-x py-20 md:py-28" aria-labelledby="gym-title">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">On the gym floor</p>
+            <p className="eyebrow">Gym floor to street</p>
             <h2 id="gym-title" className="display mt-3 text-5xl md:text-6xl">
               Haunt the weights
             </h2>
@@ -203,13 +208,30 @@ export default async function HomePage() {
             View the pant
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
-          {gymShots.map((g, i) => (
-            <div key={g.src} className={`group relative aspect-[9/16] overflow-hidden bg-iron ${i === 4 ? "hidden md:block" : ""}`}>
-              <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 20vw, 50vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+        {/* Phones: swipe sideways. Desktop: 5 across, ending with a link tile. */}
+        <div className="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 md:pb-0">
+          {gymShots.map((g) => (
+            <div key={g.src} className="group relative aspect-[9/16] w-[46%] shrink-0 snap-start overflow-hidden bg-iron md:w-auto">
+              <Image
+                src={g.src}
+                alt={g.alt}
+                fill
+                sizes="(min-width: 768px) 20vw, 46vw"
+                className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                style={g.pos ? { objectPosition: g.pos } : undefined}
+              />
             </div>
           ))}
+          <Link
+            href="/products/infernal-chaos-wide-leg-sweatpants"
+            className="group relative flex aspect-[9/16] w-[46%] shrink-0 snap-start flex-col justify-end border border-steel bg-iron p-5 transition-colors hover:border-chrome md:w-auto"
+          >
+            <span className="eyebrow">Collection 01</span>
+            <span className="display mt-3 text-3xl md:text-4xl">View the pant</span>
+            <IconArrow size={20} className="mt-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
+        <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-ash md:hidden">Swipe for more →</p>
       </section>
 
       {/* COLLECTIONS */}
