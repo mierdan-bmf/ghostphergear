@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useStore } from "./store-provider";
 import { IconMenu, IconSearch, IconX } from "./icons";
 import { cn } from "@/lib/utils";
+import { SINGLE_PRODUCT } from "@/lib/store-config";
 
 type Props = {
   promo: { text: string; href: string } | null;
@@ -59,11 +60,16 @@ export function Header({ promo, categories }: Props) {
     document.body.style.overflow = menuOpen ? "hidden" : "";
   }, [menuOpen]);
 
-  const nav = [
-    { href: "/shop", label: "Shop" },
-    ...categories.slice(0, 3).map((c) => ({ href: `/shop?category=${c.slug}`, label: c.name })),
-    { href: "/about", label: "About" },
-  ];
+  const nav = SINGLE_PRODUCT
+    ? [
+        { href: SINGLE_PRODUCT.href, label: "Shop" },
+        { href: "/about", label: "About" },
+      ]
+    : [
+        { href: "/shop", label: "Shop" },
+        ...categories.slice(0, 3).map((c) => ({ href: `/shop?category=${c.slug}`, label: c.name })),
+        { href: "/about", label: "About" },
+      ];
 
   const transparent = pathname === "/" && !scrolled && !menuOpen && !searchOpen;
 
@@ -107,9 +113,11 @@ export function Header({ promo, categories }: Props) {
 
           <div className="flex items-center justify-end gap-1 md:gap-3">
             <CurrencySelect className="mr-1 hidden md:inline-flex" />
-            <button className="p-2 text-chrome hover:text-bone" aria-label="Search" onClick={() => setSearchOpen((v) => !v)}>
+            {!SINGLE_PRODUCT && (
+              <button className="p-2 text-chrome hover:text-bone" aria-label="Search" onClick={() => setSearchOpen((v) => !v)}>
               <IconSearch />
             </button>
+            )}
           </div>
         </div>
 

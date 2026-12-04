@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { SINGLE_PRODUCT } from "@/lib/store-config";
 import { getActiveProducts, getCategories, sortSizes } from "@/lib/catalog";
 import { ProductCard } from "@/components/product-card";
 import { ShopFilters } from "@/components/shop-filters";
@@ -24,6 +26,8 @@ function list(v: string | string[] | undefined) {
 }
 
 export default async function ShopPage({ searchParams }: { searchParams: SP }) {
+  // One product: skip the empty-looking shop grid and go straight to it.
+  if (SINGLE_PRODUCT) redirect(SINGLE_PRODUCT.href);
   const sp = await searchParams;
   const [all, categories] = await Promise.all([
     getActiveProducts(),

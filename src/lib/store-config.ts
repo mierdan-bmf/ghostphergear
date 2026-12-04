@@ -108,3 +108,8 @@ export const CURRENCIES = [
   { code: "AUD", name: "Australian Dollar", symbol: "A$", rate: 0.36601 },
   { code: "EUR", name: "Euro", symbol: "€", rate: 0.22129 },
 ];
+
+// With a single product, "Shop" links go straight to it and the shop page,
+// search, filters and category links are hidden. They return automatically
+// when a second product is added above.
+export const SINGLE_PRODUCT = PRODUCTS.length === 1 ? { slug: PRODUCTS[0].slug, href: `/products/${PRODUCTS[0].slug}` } : null;

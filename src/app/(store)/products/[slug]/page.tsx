@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getActiveProducts, getProduct, parseSpecs, sortSizes } from "@/lib/catalog";
-import { LAUNCH, SHIPPING } from "@/lib/store-config";
+import { LAUNCH, SHIPPING, SINGLE_PRODUCT } from "@/lib/store-config";
 import { Countdown } from "@/components/countdown";
 import { SocialButtons } from "@/components/social-links";
 import { ProductGallery } from "@/components/product-gallery";
@@ -85,10 +85,15 @@ export default async function ProductPage({ params }: { params: Params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="container-x pt-5 md:pt-8">
         <nav aria-label="Breadcrumb" className="mb-5 font-mono text-[11px] uppercase tracking-wider text-ash">
-          <Link href="/shop" className="hover:text-bone">
-            Shop
+          <Link href={SINGLE_PRODUCT ? "/" : "/shop"} className="hover:text-bone">
+            {SINGLE_PRODUCT ? "Home" : "Shop"}
           </Link>
-          {product.category && (
+          {SINGLE_PRODUCT ? (
+            <>
+              {" / "}
+              <span className="text-chrome">Collection 01</span>
+            </>
+          ) : product.category && (
             <>
               {" / "}
               <Link href={`/shop?category=${product.category.slug}`} className="hover:text-bone">

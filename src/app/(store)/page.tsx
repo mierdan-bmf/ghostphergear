@@ -7,7 +7,7 @@ import { Price } from "@/components/store-provider";
 import { Sigil } from "@/components/sigil";
 import { IconArrow, IconInstagram, IconWhatsApp } from "@/components/icons";
 import { whatsappLink } from "@/lib/whatsapp";
-import { LAUNCH } from "@/lib/store-config";
+import { LAUNCH, SINGLE_PRODUCT } from "@/lib/store-config";
 import { Countdown } from "@/components/countdown";
 import { SocialTiles } from "@/components/social-links";
 
@@ -213,7 +213,7 @@ export default async function HomePage() {
       </section>
 
       {/* COLLECTIONS */}
-      {collections.length > 0 && (
+      {collections.length > 1 && !SINGLE_PRODUCT && (
         <section className="container-x py-20 md:py-28" aria-labelledby="collections-title">
           <h2 id="collections-title" className="display mb-8 text-5xl md:text-6xl">
             Collections

@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { StoreSettings } from "@/lib/settings";
 import { IconFacebook, IconInstagram, IconTelegram, IconTikTok, IconWhatsApp } from "./icons";
 import { whatsappLink } from "@/lib/whatsapp";
+import { SINGLE_PRODUCT } from "@/lib/store-config";
 
 export function Footer({ settings, categories }: { settings: StoreSettings; categories: { name: string; slug: string }[] }) {
   const wa = whatsappLink(settings.whatsappNumber);
@@ -15,7 +16,12 @@ export function Footer({ settings, categories }: { settings: StoreSettings; cate
   ].filter((s) => s.href);
 
   const cols = [
-    { title: "Shop", links: [{ href: "/shop", label: "All products" }, ...categories.map((c) => ({ href: `/shop?category=${c.slug}`, label: c.name }))] },
+    {
+      title: "Shop",
+      links: SINGLE_PRODUCT
+        ? [{ href: SINGLE_PRODUCT.href, label: "Infernal Chaos" }, { href: "/#follow", label: "Follow the drop" }]
+        : [{ href: "/shop", label: "All products" }, ...categories.map((c) => ({ href: `/shop?category=${c.slug}`, label: c.name }))],
+    },
     {
       title: "Help",
       links: [
