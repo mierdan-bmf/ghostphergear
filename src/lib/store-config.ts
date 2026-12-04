@@ -103,12 +103,6 @@ export const PRODUCTS = [
       { url: "/images/infernal-flat-back.jpg", alt: "Infernal Chaos sweatpants, back with zip pocket" },
       { url: "/images/infernal-worn-front.jpg", alt: "Worn, front view with drawcord and wordmark" },
       { url: "/images/infernal-worn-back.jpg", alt: "Worn, back view with leg print" },
-      { url: "/images/campaign-ivy-front.jpg", alt: "Worn from a low angle against dark leaves" },
-      { url: "/images/campaign-ivy-lowangle.jpg", alt: "Side print detail, worn" },
-      { url: "/images/campaign-ivy-stride.jpg", alt: "Front and hip prints in motion" },
-      { url: "/images/street-stairs-1.jpg", alt: "Worn on a stairwell with white sneakers" },
-      { url: "/images/gym-stance.jpg", alt: "Worn in the gym, front print" },
-      { url: "/images/gym-mirror-duo.jpg", alt: "Two lifters wearing the sweatpants, mirror shot" },
     ],
     // stock: how many are left in each size (0 = sold out)
     variants: [
