@@ -99,8 +99,10 @@ export const PRODUCTS = [
     categoryId: "bottoms",
     createdAt: new Date("2026-11-27"),
     images: [
-      { url: "/images/product-infernal-front.jpg", alt: "Infernal Chaos sweatpants, front" },
-      { url: "/images/product-infernal-back.jpg", alt: "Infernal Chaos sweatpants, back with zip pocket" },
+      { url: "/images/infernal-flat-front.jpg", alt: "Infernal Chaos sweatpants, front" },
+      { url: "/images/infernal-flat-back.jpg", alt: "Infernal Chaos sweatpants, back with zip pocket" },
+      { url: "/images/infernal-worn-front.jpg", alt: "Worn, front view with drawcord and wordmark" },
+      { url: "/images/infernal-worn-back.jpg", alt: "Worn, back view with leg print" },
       { url: "/images/campaign-ivy-front.jpg", alt: "Worn from a low angle against dark leaves" },
       { url: "/images/campaign-ivy-lowangle.jpg", alt: "Side print detail, worn" },
       { url: "/images/campaign-ivy-stride.jpg", alt: "Front and hip prints in motion" },
