@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getContent, getSettings } from "@/lib/settings";
 import { Faq } from "@/components/faq";
 import { whatsappLink } from "@/lib/whatsapp";
-import { IconInstagram, IconTikTok, IconFacebook, IconWhatsApp } from "@/components/icons";
+import { IconInstagram, IconTelegram, IconTikTok, IconFacebook, IconWhatsApp } from "@/components/icons";
 
 export const metadata: Metadata = { title: "Contact", description: "Get in touch with Ghostphergear about orders, sizing, shipping or returns." };
 
@@ -48,10 +48,15 @@ export default async function ContactPage() {
               {settings.businessAddress}
             </p>
           </div>
-          {(settings.instagramUrl || settings.tiktokUrl || settings.facebookUrl) && (
+          {(settings.telegramUrl || settings.instagramUrl || settings.tiktokUrl || settings.facebookUrl) && (
             <div>
               <h2 className="eyebrow mb-3">Follow</h2>
               <div className="flex gap-4 text-chrome">
+                {settings.telegramUrl && (
+                  <a href={settings.telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="Telegram" className="hover:text-bone">
+                    <IconTelegram />
+                  </a>
+                )}
                 {settings.instagramUrl && (
                   <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-bone">
                     <IconInstagram />

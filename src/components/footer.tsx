@@ -1,12 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { StoreSettings } from "@/lib/settings";
-import { IconFacebook, IconInstagram, IconTikTok, IconWhatsApp } from "./icons";
+import { IconFacebook, IconInstagram, IconTelegram, IconTikTok, IconWhatsApp } from "./icons";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export function Footer({ settings, categories }: { settings: StoreSettings; categories: { name: string; slug: string }[] }) {
   const wa = whatsappLink(settings.whatsappNumber);
   const socials = [
+    { href: settings.telegramUrl, label: "Telegram", Icon: IconTelegram },
     { href: settings.instagramUrl, label: "Instagram", Icon: IconInstagram },
     { href: settings.tiktokUrl, label: "TikTok", Icon: IconTikTok },
     { href: settings.facebookUrl, label: "Facebook", Icon: IconFacebook },

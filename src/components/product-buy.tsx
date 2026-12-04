@@ -18,11 +18,13 @@ type Props = {
   sizeChart: SizeChart | null;
   whatsappNumber: string;
   productUrl: string;
+  /** When set, buying is closed: this replaces the quantity and pre-order button. */
+  closedPanel?: React.ReactNode;
 };
 
 // Pre-orders only: nothing is bought on the website. The customer picks a size and
 // quantity, and WhatsApp opens with the pre-order already written out.
-export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNumber, productUrl }: Props) {
+export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNumber, productUrl, closedPanel }: Props) {
   const colors = useMemo(() => [...new Map(variants.map((v) => [v.color, v.colorHex])).entries()], [variants]);
   const [color, setColor] = useState(colors[0]?.[0] ?? "");
   const [size, setSize] = useState<string | null>(null);
@@ -56,7 +58,7 @@ export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNu
   return (
     <div>
       <Price sen={price} compareAt={product.compareAtSen} className="font-mono text-xl" />
-      <p className="mt-2 font-mono text-xs uppercase tracking-wider text-chrome">Pre-order now · Free shipping in Malaysia</p>
+      <p className="mt-2 font-mono text-xs uppercase tracking-wider text-chrome">{closedPanel ? "Free shipping in Malaysia" : "Pre-order now · Free shipping in Malaysia"}</p>
 
       {colors.length > 0 && (
         <fieldset className="mt-8">
@@ -118,6 +120,10 @@ export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNu
         {sizeError && <p className="field-error">Choose a size first.</p>}
       </fieldset>
 
+      {closedPanel ? (
+        <div className="mt-7">{closedPanel}</div>
+      ) : (
+      <>
       <div className="mt-7 flex items-center border border-steel self-start w-fit" role="group" aria-label="Quantity">
         <button type="button" className="h-12 px-3 text-chrome hover:text-bone disabled:opacity-30" aria-label="Decrease quantity" disabled={qty <= 1} onClick={() => setQty(qty - 1)}>
           <IconMinus size={14} />
@@ -154,6 +160,8 @@ export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNu
       <p className="mt-3 text-xs leading-relaxed text-ash">
         Opens WhatsApp with your size and quantity filled in. We&apos;ll reply to confirm your pre-order, shipping and payment.
       </p>
+      </>
+      )}
 
       {guide && sizeChart && <SizeGuide chart={sizeChart} onClose={() => setGuide(false)} highlight={size} />}
     </div>

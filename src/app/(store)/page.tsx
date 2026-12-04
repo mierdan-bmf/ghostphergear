@@ -7,6 +7,9 @@ import { Price } from "@/components/store-provider";
 import { Sigil } from "@/components/sigil";
 import { IconArrow, IconInstagram, IconWhatsApp } from "@/components/icons";
 import { whatsappLink } from "@/lib/whatsapp";
+import { LAUNCH } from "@/lib/store-config";
+import { Countdown } from "@/components/countdown";
+import { SocialTiles } from "@/components/social-links";
 
 export default async function HomePage() {
   const [content, settings, products, allCategories] = await Promise.all([getContent(), getSettings(), getActiveProducts(), getCategories()]);
@@ -63,6 +66,12 @@ export default async function HomePage() {
           <p className="eyebrow animate-fade-up text-chrome">{hero.eyebrow}</p>
           <h1 className="display animate-fade-up mt-4 max-w-[12ch] text-[clamp(4rem,13vw,11.5rem)] [animation-delay:80ms]">{hero.title}</h1>
           <p className="wide animate-fade-up mt-5 text-[13px] text-chrome [animation-delay:160ms] md:text-[15px]">{hero.subtitle}</p>
+          {!LAUNCH.ordersOpen && (
+            <div className="animate-fade-up mt-8 [animation-delay:200ms]">
+              <p className="eyebrow mb-3 text-chrome">Opens {LAUNCH.label} (MYT)</p>
+              <Countdown target={LAUNCH.opensAt} />
+            </div>
+          )}
           <div className="animate-fade-up mt-9 flex flex-wrap gap-3 [animation-delay:240ms]">
             <Link href={hero.ctaHref} className="btn btn-primary">
               {hero.ctaLabel} <IconArrow size={16} />
@@ -86,6 +95,20 @@ export default async function HomePage() {
           <span className="hidden sm:inline">Unleash your spirit</span>
         </p>
       </div>
+
+      {/* FOLLOW THE DROP */}
+      <section id="follow" className="container-x scroll-mt-24 pt-20 md:pt-28" aria-labelledby="follow-title">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">{LAUNCH.ordersOpen ? "Stay close" : `Drops ${LAUNCH.label}`}</p>
+            <h2 id="follow-title" className="display mt-3 text-5xl md:text-6xl">
+              Follow the drop
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm text-chrome">Drop times, restocks and first looks go out on our socials before anywhere else.</p>
+        </div>
+        <SocialTiles settings={settings} />
+      </section>
 
       {/* FEATURED DROP */}
       {featured && (
@@ -119,7 +142,7 @@ export default async function HomePage() {
                 </span>
               </div>
               <Link href={`/products/${featured.slug}`} className="btn btn-primary mt-8">
-                {featured.inStock ? "Choose your size" : "View product"} <IconArrow size={16} />
+                {LAUNCH.ordersOpen && featured.inStock ? "Choose your size" : "View the pant"} <IconArrow size={16} />
               </Link>
             </div>
           </div>
@@ -177,7 +200,7 @@ export default async function HomePage() {
             </h2>
           </div>
           <Link href="/products/infernal-chaos-wide-leg-sweatpants" className="eyebrow link hover:text-bone">
-            Pre-order the pant
+            View the pant
           </Link>
         </div>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
@@ -284,7 +307,7 @@ export default async function HomePage() {
           <div>
             <p className="eyebrow">Questions?</p>
             <h2 className="display mt-4 text-5xl md:text-7xl">Talk to us</h2>
-            <p className="mt-4 max-w-sm text-sm text-chrome">Sizing, shipping or pre-orders: message us on WhatsApp and we&apos;ll reply.</p>
+            <p className="mt-4 max-w-sm text-sm text-chrome">Questions about sizing or shipping? Message us on WhatsApp and we&apos;ll reply.</p>
           </div>
           {settings.whatsappNumber && (
             <a href={whatsappLink(settings.whatsappNumber, "Hi Ghostphergear, ") ?? undefined} target="_blank" rel="noopener noreferrer" className="btn btn-primary self-end md:justify-self-end">

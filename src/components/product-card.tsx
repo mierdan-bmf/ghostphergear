@@ -1,3 +1,4 @@
+import { LAUNCH } from "@/lib/store-config";
 import Image from "next/image";
 import Link from "next/link";
 import { Price } from "./store-provider";
@@ -35,6 +36,7 @@ export function ProductCard({ product, priority = false, sizesHint = "(min-width
           <Image src={second.url} alt="" fill sizes={sizesHint} className="object-cover opacity-0 transition duration-700 group-hover:opacity-100" />
         )}
         <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5">
+          {!LAUNCH.ordersOpen && <span className="tag">Drops {LAUNCH.label.split(",")[0]}</span>}
           {!product.inStock && <span className="tag">Sold out</span>}
           {onSale && product.inStock && <span className="tag tag-sale">Sale</span>}
           {product.isNewArrival && <span className="tag">New</span>}

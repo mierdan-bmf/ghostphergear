@@ -15,7 +15,18 @@ export const STORE = {
   instagramUrl: "https://www.instagram.com/ghostpher.gear",
   instagramHandle: "ghostpher.gear",
   tiktokUrl: "https://www.tiktok.com/@ghostpher.gear",
+  tiktokHandle: "ghostpher.gear",
+  telegramUrl: "", // e.g. "https://t.me/yourchannel"
+  telegramHandle: "",
   facebookUrl: "",
+};
+
+// The drop. Until it opens, products can be viewed but not bought, and the site
+// shows a countdown. Times are Malaysia time (+08:00).
+export const LAUNCH = {
+  opensAt: "2026-12-08T00:00:00+08:00", // 8 December, 12am
+  label: "8 December, 12am",
+  ordersOpen: false, // set to true to bring back the WhatsApp pre-order button
 };
 
 // Shipping, shown on the product page. Pre-orders are confirmed on WhatsApp.

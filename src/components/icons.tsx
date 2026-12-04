@@ -89,3 +89,9 @@ export const IconFacebook = (p: P) => (
     <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z" />
   </Svg>
 );
+
+export const IconTelegram = (p: P) => (
+  <Svg {...p}>
+    <path d="M21 4 3 11l6 2.5L19 7l-7.5 8.2V20l3.2-3.6L18.5 19 21 4Z" />
+  </Svg>
+);

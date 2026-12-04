@@ -18,6 +18,9 @@ export type StoreSettings = {
   instagramUrl: string;
   instagramHandle: string;
   tiktokUrl: string;
+  tiktokHandle: string;
+  telegramUrl: string;
+  telegramHandle: string;
   facebookUrl: string;
   lowStockEmailAlerts: boolean;
   launch: {
@@ -64,6 +67,9 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   instagramUrl: "",
   instagramHandle: "",
   tiktokUrl: "",
+  tiktokHandle: "",
+  telegramUrl: "",
+  telegramHandle: "",
   facebookUrl: "",
   whatsappHoldHours: 48,
   paymentInstructions:
@@ -79,14 +85,14 @@ export const DEFAULT_SETTINGS: StoreSettings = {
 };
 
 export const DEFAULT_CONTENT: SiteContent = {
-  promoBar: { enabled: true, text: "Infernal Chaos — pre-orders open. Free shipping in Malaysia.", href: "/shop" },
+  promoBar: { enabled: true, text: "Infernal Chaos drops 8 December, 12am. Follow us so you don't miss it.", href: "/#follow" },
   hero: {
-    eyebrow: "Collection 01 — Infernal Chaos",
+    eyebrow: "Collection 01 — Infernal Chaos · Drops 8 December",
     title: "Forge your shadows",
     subtitle: "Haunt the weights. Unleash your spirit.",
     image: "/images/campaign-ivy-front.jpg",
     videoUrl: "",
-    ctaLabel: "Shop the drop",
+    ctaLabel: "View the collection",
     ctaHref: "/shop",
     secondaryLabel: "Our story",
     secondaryHref: "/about",
@@ -126,16 +132,20 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
   faq: [
     {
-      q: "How do I pre-order?",
-      a: "Choose your size and quantity on the product page and tap Pre-order on WhatsApp. WhatsApp opens with your pre-order already written out, so just send it. We reply to confirm your size, the shipping cost and payment details.",
+      q: "When does Infernal Chaos drop?",
+      a: "8 December at 12am (Malaysia time). You can browse the collection now; buying opens at the drop.",
+    },
+    {
+      q: "How will I know when it's live?",
+      a: "Follow us on Telegram, TikTok and Instagram. We announce the drop and how to order there first.",
     },
     {
       q: "How do I pay?",
-      a: "Once we've confirmed your pre-order on WhatsApp, we send payment details for DuitNow QR or bank transfer. We never ask for card details or passwords.",
+      a: "Once we've confirmed your order, we send payment details for DuitNow QR or bank transfer. We never ask for card details or passwords.",
     },
     {
-      q: "When will my pre-order ship?",
-      a: "We'll tell you the expected ship date on WhatsApp when we confirm your pre-order, and send tracking once it's on its way.",
+      q: "When will my order ship?",
+      a: "We'll tell you the expected ship date when we confirm your order, and send tracking once it's on its way.",
     },
     {
       q: "Which currency do I pay in?",
@@ -162,7 +172,7 @@ export const DEFAULT_POLICIES: Policies = {
   shipping: `${policyBanner}
 
 ## Where we ship
-We ship from Malaysia worldwide. If you're not sure whether we deliver to your country, ask us on WhatsApp before pre-ordering.
+We ship from Malaysia worldwide. If you're not sure whether we deliver to your country, ask us on WhatsApp before ordering.
 
 ## Processing time
 Orders are packed within [1–3] business days after payment is confirmed. Orders are not shipped until payment is confirmed.
