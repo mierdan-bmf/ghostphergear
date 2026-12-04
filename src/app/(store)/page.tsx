@@ -30,7 +30,7 @@ export default async function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative -mt-16 h-[92svh] min-h-[560px] overflow-hidden md:-mt-[72px] md:h-[100svh] md:max-h-[1000px]">
+      <section className="relative -mt-16 min-h-[92svh] overflow-hidden md:-mt-[72px] md:min-h-[100svh]">
         <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-3">
           {[hero.sideImages[0], hero.image, hero.sideImages[1]].map((src, i) =>
             i === 1 && hero.videoUrl ? (
@@ -62,7 +62,7 @@ export default async function HomePage() {
           )}
         </div>
         <div className="grain absolute inset-0 bg-gradient-to-t from-void via-void/30 to-void/40" />
-        <div className="container-x relative flex h-full flex-col justify-end pb-14 md:pb-20">
+        <div className="container-x relative flex min-h-[inherit] flex-col justify-end pb-14 pt-28 md:pb-20 md:pt-36">
           <p className="eyebrow animate-fade-up text-chrome">{hero.eyebrow}</p>
           <h1 className="display animate-fade-up mt-4 max-w-[12ch] text-[clamp(4rem,13vw,11.5rem)] [animation-delay:80ms]">{hero.title}</h1>
           <p className="wide animate-fade-up mt-5 text-[13px] text-chrome [animation-delay:160ms] md:text-[15px]">{hero.subtitle}</p>
