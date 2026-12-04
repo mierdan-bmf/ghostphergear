@@ -166,87 +166,87 @@ export const DEFAULT_CONTENT: SiteContent = {
   ],
 };
 
-const policyBanner = "> Placeholder text. Have this policy reviewed before launch and replace every item in [square brackets].";
-
+// {email} and {whatsapp} are filled in from store-config.ts.
 export const DEFAULT_POLICIES: Policies = {
-  shipping: `${policyBanner}
+  shipping: `## Where we ship
+We ship from Malaysia to Malaysia and worldwide. If you're not sure whether we deliver to your country, ask us on WhatsApp before ordering.
 
-## Where we ship
-We ship from Malaysia worldwide. If you're not sure whether we deliver to your country, ask us on WhatsApp before ordering.
+## Shipping costs
+Shipping is free within Malaysia. Orders outside Malaysia are charged a flat shipping fee, shown on the product page and confirmed with you before payment.
 
 ## Processing time
-Orders are packed within [1–3] business days after payment is confirmed. Orders are not shipped until payment is confirmed.
+Orders are packed within 3 business days after payment is confirmed. Orders are not shipped until payment is confirmed.
 
-## Shipping rates and delivery times
-Shipping prices are shown on the product page and confirmed with you on WhatsApp, together with an estimated delivery time. Estimates are not guarantees; delays can happen during peak periods, public holidays or customs inspection.
+## Delivery times
+We give you an estimated delivery time when we confirm your order. Estimates are not guarantees; delays can happen during peak periods, public holidays or customs inspection.
 
 ## Tracking
-When your order ships we add a tracking number to your order page and email it to you.
+When your order ships, we send you the tracking number on WhatsApp.
 
 ## International orders, duties and taxes
-Orders shipped outside Malaysia may be charged import duties, customs fees or local taxes by the destination country. Unless we tell you otherwise when confirming your order, these charges are not included in your order total and are the customer's responsibility.
+Orders shipped outside Malaysia may be charged import duties, customs fees or local taxes by the destination country. These charges are not included in our prices and are paid by the customer.
 
 ## Lost or damaged parcels
-Contact us within [7] days of the expected delivery date at [support email].`,
-  returns: `${policyBanner}
-
-## Returns window
-You can request a return or exchange within [14] days of delivery.
+Contact us within 7 days of the expected delivery date at {email} or on WhatsApp at {whatsapp}, and we'll work with the courier to sort it out.`,
+  returns: `## Size exchanges
+If your size isn't right, you can exchange it for another size within 7 days of delivery, subject to stock.
 
 ## Conditions
-Items must be unworn, unwashed and returned with original tags and packaging. [Sale items are final sale.]
+Items must be unworn, unwashed, and returned with their original tags and packaging.
 
-## How to start a return
-Email [support email] or use our contact form with your order number and the reason for the return. We'll reply with instructions.
+## Change of mind
+We don't offer refunds for change of mind. Please check the size guide before ordering, or message us if you're unsure.
+
+## How to start an exchange
+Message us on WhatsApp at {whatsapp} or email {email} with your name, order details and the size you'd like. We'll reply with instructions.
 
 ## Return shipping
-[Customers pay return shipping unless the item is faulty or we sent the wrong item.]
-
-## Refunds
-Approved refunds are made to the original payment method within [7–14] business days after we receive and inspect the item.
+The customer pays the cost of sending the item back and of sending the new size, unless the item is faulty or we sent the wrong item.
 
 ## Faulty or wrong items
-If your item is faulty or not what you ordered, contact us within [7] days of delivery with photos and we'll make it right.`,
-  privacy: `${policyBanner}
+If your item is faulty or not what you ordered, contact us within 7 days of delivery with photos. We'll replace it, or refund you in full if a replacement isn't available, and cover the shipping.
 
-This policy explains how Ghostphergear ("we") collects and uses personal data, in line with Malaysia's Personal Data Protection Act 2010 (PDPA).
+## Refunds
+Approved refunds are made by bank transfer within 7 business days.`,
+  privacy: `This policy explains how Ghostphergear ("we") collects and uses personal data, in line with Malaysia's Personal Data Protection Act 2010 (PDPA).
 
 ## What we collect
-Name, email, phone number, shipping and billing addresses, order history, and messages you send us. If you accept analytics cookies, we also collect browsing data through Google Analytics and Meta Pixel.
+When you order or contact us, we collect the details you give us: your name, phone number, email, delivery address and the messages you send us. If you accept cookies, we may also collect anonymous browsing data through analytics tools.
 
 ## Why we collect it
-To process and deliver orders, provide customer support, send marketing emails you've opted into, and improve the store.
+To confirm and deliver your order, reply to your questions, and improve the website.
 
 ## Who we share it with
-Couriers (to deliver your order), payment providers (to process payment), and service providers who host the store or send email. We don't sell your personal data.
+Couriers, so they can deliver your order. We don't sell your personal data.
 
-## International transfers
-Some service providers store data outside Malaysia. [List providers and locations.]
+## Messaging apps
+Orders and questions are handled through WhatsApp and our social media accounts, which are run by their own companies under their own privacy policies.
 
 ## Your rights
-You can ask to access, correct or delete your personal data, and withdraw marketing consent at any time, by contacting [support email].
+You can ask to see, correct or delete your personal data at any time by contacting {email}.
 
 ## Retention
-We keep order records for [7] years for accounting purposes, and other data only as long as needed.
+We keep order records for as long as needed for accounting and to handle exchanges, and other data only as long as needed.
 
 ## Contact
-Ghostphergear, [your address], [support email].`,
-  terms: `${policyBanner}
-
-## About us
-This store is operated by Ghostphergear ([your full name]), [your address], Malaysia.
+Ghostphergear, {email}, WhatsApp {whatsapp}.`,
+  terms: `## About us
+This website is run by Ghostphergear, a Malaysian clothing brand. Contact: {email}, WhatsApp {whatsapp}.
 
 ## Orders
-Placing an order is an offer to buy. A contract is formed when we confirm payment. We may cancel orders that are unpaid after the holding period, or where an item is unavailable or priced in error, with a full refund of any payment made.
+Orders are confirmed with us directly on WhatsApp. An order is accepted once we confirm it and receive payment. We may cancel an order if an item is unavailable or priced in error, with a full refund of any payment made.
 
-## Prices and currency
-All prices are set in Malaysian Ringgit (MYR). Prices shown in other currencies on the website are estimates. At payment, customers outside Malaysia may be offered the option to pay in their local currency at an exchange rate set by our payment provider, which includes a conversion fee; otherwise the charge is made in MYR.
+## Prices and payment
+All prices are in Malaysian Ringgit (MYR). Prices shown in other currencies on the website are estimates only. Payment is made in MYR by DuitNow QR or bank transfer.
 
 ## Taxes and duties
-[State whether prices include any applicable Malaysian tax.] International customers are responsible for import duties and taxes unless we tell you otherwise when confirming your order.
+Customers outside Malaysia are responsible for any import duties and taxes charged by their country.
 
 ## Product information
-We try to show colours and prints accurately, but screens vary. Measurements in the size guide may vary by [±2 cm].
+We try to show colours and prints accurately, but screens vary. Measurements in the size guide may vary by ±2 cm.
+
+## Exchanges and returns
+See our Returns and Refund Policy.
 
 ## Liability
 Nothing in these terms limits your rights under the Consumer Protection Act 1999 or other applicable law.
@@ -260,11 +260,8 @@ export const getSettings = cache(async (): Promise<StoreSettings> => ({ ...DEFAU
 export const getContent = cache(async () => DEFAULT_CONTENT);
 
 export const getPolicies = cache(async (): Promise<Policies> => {
-  const fill = (t: string) =>
-    t
-      .replaceAll("[support email]", STORE.supportEmail)
-      .replaceAll("or use our contact form", "or message us on WhatsApp")
-      .replaceAll("tracking number to your order page and email it to you", "tracking number and send it to you on WhatsApp");
+  const wa = STORE.whatsappNumber.startsWith("60") ? `+60 ${STORE.whatsappNumber.slice(2)}` : `+${STORE.whatsappNumber}`;
+  const fill = (t: string) => t.replaceAll("{email}", STORE.supportEmail).replaceAll("{whatsapp}", wa);
   return {
     shipping: fill(DEFAULT_POLICIES.shipping),
     returns: fill(DEFAULT_POLICIES.returns),

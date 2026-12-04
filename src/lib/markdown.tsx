@@ -9,7 +9,11 @@ function inline(text: string): ReactNode[] {
 }
 
 export function Markdown({ source }: { source: string }) {
-  const blocks = source.replace(/\r\n/g, "\n").split(/\n{2,}/);
+  // A heading ends at its line, even when text follows on the next line.
+  const blocks = source
+    .replace(/\r\n/g, "\n")
+    .replace(/^(#{2,3} .*)\n(?!\n)/gm, "$1\n\n")
+    .split(/\n{2,}/);
   return (
     <div className="prose-gpg">
       {blocks.map((block, i) => {
