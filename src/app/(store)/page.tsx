@@ -5,7 +5,7 @@ import { getActiveProducts, getCategories } from "@/lib/catalog";
 import { ProductCard } from "@/components/product-card";
 import { Price } from "@/components/store-provider";
 import { Sigil } from "@/components/sigil";
-import { IconArrow, IconInstagram, IconWhatsApp } from "@/components/icons";
+import { IconArrow, IconWhatsApp } from "@/components/icons";
 import { whatsappLink } from "@/lib/whatsapp";
 import { LAUNCH, SINGLE_PRODUCT } from "@/lib/store-config";
 import { Countdown } from "@/components/countdown";
@@ -18,7 +18,6 @@ export default async function HomePage() {
   const featured = products.find((p) => p.isFeatured) ?? products[0];
   const newArrivals = products.filter((p) => p.isNewArrival);
   const bestSellers = products.filter((p) => p.isBestSeller);
-  const lookbook = ["/images/street-stairs-1.jpg", "/images/campaign-ivy-stride.jpg", "/images/street-stairs-3.jpg", "/images/campaign-ivy-side.jpg"];
   // "Haunt the weights" photos. pos = which part of the photo stays in view when cropped.
   const gymShots: { src: string; alt: string; pos?: string }[] = [
     { src: "/images/street-night-rooftop.jpg", alt: "Infernal Chaos sweatpants worn on a rooftop at night, cap in hand" },
@@ -292,39 +291,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-
-      {/* LOOKBOOK / SOCIAL */}
-      <section className="container-x py-20 md:py-28" aria-labelledby="social-title">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h2 id="social-title" className="display text-5xl md:text-6xl">
-            In the wild
-          </h2>
-          {settings.instagramUrl && (
-            <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" className="eyebrow flex items-center gap-2 hover:text-bone">
-              <IconInstagram size={16} /> {settings.instagramHandle ? `@${settings.instagramHandle.replace(/^@/, "")}` : "Instagram"}
-            </a>
-          )}
-        </div>
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
-          {lookbook.map((src) => {
-            const tile = (
-              <div className="group relative aspect-[3/4] overflow-hidden bg-iron">
-                <Image src={src} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover grayscale-[30%] transition duration-700 group-hover:scale-[1.04] group-hover:grayscale-0" />
-              </div>
-            );
-            return settings.instagramUrl ? (
-              <a key={src} href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Ghostphergear on Instagram">
-                {tile}
-              </a>
-            ) : (
-              <div key={src}>{tile}</div>
-            );
-          })}
-        </div>
-      </section>
-
       {/* WHATSAPP */}
-      <section className="container-x">
+      <section className="container-x pt-20 md:pt-28">
         <div className="grain relative grid gap-8 border border-steel bg-iron px-6 py-14 md:grid-cols-2 md:items-end md:px-14 md:py-20">
           <div>
             <p className="eyebrow">Questions?</p>
