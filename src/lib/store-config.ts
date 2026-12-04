@@ -11,12 +11,12 @@ export const STORE = {
   supportEmail: "",
   supportPhone: "",
   supportHours: "Mon–Fri, 10:00–18:00 (GMT+8)",
-  whatsappNumber: "60135233556", // digits with country code
+  whatsappNumber: "601153111215", // digits with country code (011-5311 1215)
   instagramUrl: "https://www.instagram.com/ghostpher.gear",
   instagramHandle: "ghostpher.gear",
   tiktokUrl: "https://www.tiktok.com/@ghostpher.gear",
   tiktokHandle: "ghostpher.gear",
-  telegramUrl: "", // e.g. "https://t.me/yourchannel"
+  telegramUrl: "https://t.me/+YMF5Jji2EYM1Y2Jl",
   telegramHandle: "",
   facebookUrl: "",
 };
