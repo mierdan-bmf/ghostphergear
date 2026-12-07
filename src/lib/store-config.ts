@@ -26,10 +26,17 @@ export const STORE = {
 export const LAUNCH = {
   opensAt: "2026-12-08T00:00:00+08:00", // 8 December, 12am
   label: "8 December, 12am",
-  ordersOpen: false, // set to true to bring back the WhatsApp pre-order button
+  // "auto": orders open by themselves when the countdown reaches 0.
+  // true: open now. false: keep closed (e.g. sold out or paused).
+  ordersOpen: "auto" as "auto" | boolean,
 };
 
-// Shipping, shown on the product page. Pre-orders are confirmed on WhatsApp.
+// Whether the WhatsApp order button is showing right now.
+export function isLaunched(now = Date.now()) {
+  return LAUNCH.ordersOpen === "auto" ? now >= Date.parse(LAUNCH.opensAt) : LAUNCH.ordersOpen;
+}
+
+// Shipping, shown on the product page. Orders are confirmed on WhatsApp.
 // Overseas prices are PER PAIR (one pair packed is about 0.8–1 kg). Each is set above
 // the highest budget-courier rate found for 1 kg (Pos Malaysia / Ninja Van / J&T via
 // EasyParcel, Dec 2026) plus a buffer for packaging and surcharges, so you never lose
@@ -68,6 +75,11 @@ const sizeChart = {
     { label: "Waist", values: ["70", "73", "76"] },
     { label: "Hip", values: ["99", "103", "107"] },
     { label: "Leg opening", values: ["57", "58", "59"] },
+  ],
+  // Recommended fit by body height and weight (an estimate)
+  fits: [
+    { label: "Height (cm)", values: ["160–173", "173–177", "178–185"] },
+    { label: "Weight (kg)", values: ["45–70", "60–80", "65–85"] },
   ],
 };
 

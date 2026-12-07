@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getActiveProducts, getProduct, parseSpecs, sortSizes } from "@/lib/catalog";
-import { LAUNCH, SHIPPING, SINGLE_PRODUCT } from "@/lib/store-config";
+import { LAUNCH, SHIPPING, SINGLE_PRODUCT, isLaunched } from "@/lib/store-config";
 import { Countdown } from "@/components/countdown";
 import { SocialButtons } from "@/components/social-links";
 import { ProductGallery } from "@/components/product-gallery";
@@ -135,11 +135,13 @@ export default async function ProductPage({ params }: { params: Params }) {
                 sizeChart={sizeChart}
                 whatsappNumber={settings.whatsappNumber}
                 productUrl={siteUrl(`/products/${product.slug}`)}
+                initialOpen={isLaunched()}
+                opensAt={LAUNCH.ordersOpen === "auto" ? LAUNCH.opensAt : null}
                 closedPanel={
-                  LAUNCH.ordersOpen ? undefined : (
+                  LAUNCH.ordersOpen === true ? undefined : (
                     <div className="border border-steel bg-iron p-5">
                       <p className="eyebrow">Drops {LAUNCH.label}</p>
-                      <Countdown target={LAUNCH.opensAt} size="sm" className="mt-4" doneText="It's live. Check our socials to order." />
+                      <Countdown target={LAUNCH.opensAt} size="sm" className="mt-4" doneText="It's live." />
                       <p className="mt-5 text-sm leading-relaxed text-chrome">Not for sale yet. Follow us to get the drop first.</p>
                       <div className="mt-4">
                         <SocialButtons settings={settings} />

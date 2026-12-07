@@ -1,6 +1,12 @@
 import { CATEGORIES, PRODUCTS } from "./store-config";
 
-export type SizeChart = { unit: string; columns: string[]; rows: { label: string; values: string[] }[] };
+export type SizeChart = {
+  unit: string;
+  columns: string[];
+  rows: { label: string; values: string[] }[];
+  // Body height and weight each size usually fits (an estimate, not a measurement).
+  fits?: { label: string; values: string[] }[];
+};
 
 function build(p: (typeof PRODUCTS)[number]) {
   const category = CATEGORIES.find((c) => c.id === p.categoryId) ?? null;

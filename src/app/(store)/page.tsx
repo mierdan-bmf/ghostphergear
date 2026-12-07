@@ -7,7 +7,7 @@ import { Price } from "@/components/store-provider";
 import { Sigil } from "@/components/sigil";
 import { IconArrow, IconWhatsApp } from "@/components/icons";
 import { whatsappLink } from "@/lib/whatsapp";
-import { LAUNCH, SINGLE_PRODUCT } from "@/lib/store-config";
+import { LAUNCH, SINGLE_PRODUCT, isLaunched } from "@/lib/store-config";
 import { Countdown } from "@/components/countdown";
 import { SocialTiles } from "@/components/social-links";
 
@@ -15,6 +15,7 @@ export default async function HomePage() {
   const [content, settings, products, allCategories] = await Promise.all([getContent(), getSettings(), getActiveProducts(), getCategories()]);
   const collections = allCategories.filter((c) => c.isFeatured);
   const { hero, campaign, story, pillars } = content;
+  const launched = isLaunched();
   const featured = products.find((p) => p.isFeatured) ?? products[0];
   const newArrivals = products.filter((p) => p.isNewArrival);
   const bestSellers = products.filter((p) => p.isBestSeller);
@@ -70,7 +71,7 @@ export default async function HomePage() {
           <p className="eyebrow animate-fade-up text-chrome">{hero.eyebrow}</p>
           <h1 className="display animate-fade-up mt-4 max-w-[12ch] text-[clamp(4rem,13vw,11.5rem)] [animation-delay:80ms]">{hero.title}</h1>
           <p className="wide animate-fade-up mt-5 text-[13px] text-chrome [animation-delay:160ms] md:text-[15px]">{hero.subtitle}</p>
-          {!LAUNCH.ordersOpen && (
+          {!launched && (
             <div className="animate-fade-up mt-8 [animation-delay:200ms]">
               <p className="eyebrow mb-3 text-chrome">Opens {LAUNCH.label} (MYT)</p>
               <Countdown target={LAUNCH.opensAt} />
@@ -104,7 +105,7 @@ export default async function HomePage() {
       <section id="follow" className="container-x scroll-mt-24 pt-20 md:pt-28" aria-labelledby="follow-title">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">{LAUNCH.ordersOpen ? "Stay close" : `Drops ${LAUNCH.label}`}</p>
+            <p className="eyebrow">{launched ? "Stay close" : `Drops ${LAUNCH.label}`}</p>
             <h2 id="follow-title" className="display mt-3 text-5xl md:text-6xl">
               Follow the drop
             </h2>
@@ -146,7 +147,7 @@ export default async function HomePage() {
                 </span>
               </div>
               <Link href={`/products/${featured.slug}`} className="btn btn-primary mt-8">
-                {LAUNCH.ordersOpen && featured.inStock ? "Choose your size" : "View the pant"} <IconArrow size={16} />
+                {launched && featured.inStock ? "Choose your size" : "View the pant"} <IconArrow size={16} />
               </Link>
             </div>
           </div>

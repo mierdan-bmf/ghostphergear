@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { STORE } from "./store-config";
+import { STORE, isLaunched } from "./store-config";
 
 // Site text: homepage, About, FAQ and policies. Contact details come from store-config.ts.
 // Values in square brackets are placeholders that must be replaced before launch.
@@ -157,7 +157,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     },
     {
       q: "How do I find my size?",
-      a: "Every product page has a size guide with measurements in centimetres. If you're between sizes, contact us and we'll help.",
+      a: "Tap Size guide on the product page. It has the garment measurements and the height and weight each size usually fits. If you're between sizes, message us and we'll help.",
     },
     {
       q: "Can I return or exchange?",
@@ -257,7 +257,23 @@ These terms are governed by the laws of Malaysia.`,
 
 export const getSettings = cache(async (): Promise<StoreSettings> => ({ ...DEFAULT_SETTINGS, ...STORE }));
 
-export const getContent = cache(async () => DEFAULT_CONTENT);
+// Before the drop the site talks about the countdown; after it, about ordering.
+export const getContent = cache(async (): Promise<SiteContent> => {
+  if (!isLaunched()) return DEFAULT_CONTENT;
+  const c = DEFAULT_CONTENT;
+  return {
+    ...c,
+    promoBar: { ...c.promoBar, text: "Infernal Chaos is out now. Order on WhatsApp · Free shipping in Malaysia.", href: c.hero.ctaHref },
+    hero: { ...c.hero, eyebrow: "Collection 01 — Infernal Chaos · Out now", ctaLabel: "Order now" },
+    faq: c.faq.map((f) =>
+      f.q === "When does Infernal Chaos drop?"
+        ? { q: "How do I order?", a: "Pick your size on the product page and tap Order on WhatsApp. Your order is written out for you; we reply to confirm it and send payment details." }
+        : f.q === "How will I know when it's live?"
+          ? { q: "How do I hear about restocks and new drops?", a: "Follow us on Telegram, TikTok and Instagram. We announce restocks and new drops there first." }
+          : f,
+    ),
+  };
+});
 
 export const getPolicies = cache(async (): Promise<Policies> => {
   const wa = STORE.whatsappNumber.startsWith("60") ? `+60 ${STORE.whatsappNumber.slice(2)}` : `+${STORE.whatsappNumber}`;

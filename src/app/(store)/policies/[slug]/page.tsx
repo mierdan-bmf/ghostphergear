@@ -12,6 +12,9 @@ const POLICIES = {
 } as const;
 type Slug = keyof typeof POLICIES;
 
+// Rebuilt every minute so the promo bar switches when the drop opens.
+export const revalidate = 60;
+
 export function generateStaticParams() {
   return Object.keys(POLICIES).map((slug) => ({ slug }));
 }

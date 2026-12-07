@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Price } from "./store-provider";
 import { IconMinus, IconPlus, IconWhatsApp, IconX } from "./icons";
 import { track } from "./analytics";
@@ -18,13 +19,30 @@ type Props = {
   sizeChart: SizeChart | null;
   whatsappNumber: string;
   productUrl: string;
-  /** When set, buying is closed: this replaces the quantity and pre-order button. */
+  /** Shown instead of the quantity and order button until orders open. */
   closedPanel?: React.ReactNode;
+  /** Whether orders were open when the page was made. */
+  initialOpen?: boolean;
+  /** When orders open (ISO time). The panel switches by itself at this moment. */
+  opensAt?: string | null;
 };
 
-// Pre-orders only: nothing is bought on the website. The customer picks a size and
-// quantity, and WhatsApp opens with the pre-order already written out.
-export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNumber, productUrl, closedPanel }: Props) {
+// Nothing is bought on the website. The customer picks a size and quantity, and
+// WhatsApp opens with the order already written out.
+export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNumber, productUrl, closedPanel, initialOpen = true, opensAt = null }: Props) {
+  const [open, setOpen] = useState(initialOpen);
+  // Open orders the moment the countdown reaches 0, without a page reload.
+  useEffect(() => {
+    if (open || !opensAt) return;
+    const ms = Date.parse(opensAt) - Date.now();
+    if (ms <= 0) {
+      setOpen(true);
+      return;
+    }
+    const t = setTimeout(() => setOpen(true), Math.min(ms + 500, 2_147_483_647));
+    return () => clearTimeout(t);
+  }, [open, opensAt]);
+  const closed = !open && closedPanel;
   const colors = useMemo(() => [...new Map(variants.map((v) => [v.color, v.colorHex])).entries()], [variants]);
   const [color, setColor] = useState(colors[0]?.[0] ?? "");
   const [size, setSize] = useState<string | null>(null);
@@ -42,7 +60,7 @@ export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNu
 
   const message = selected
     ? [
-        "Hi Ghostphergear, I'd like to pre-order:",
+        "Hi Ghostphergear, I'd like to order:",
         "",
         `${product.name}`,
         `Colour: ${selected.color}`,
@@ -58,7 +76,7 @@ export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNu
   return (
     <div>
       <Price sen={price} compareAt={product.compareAtSen} className="font-mono text-xl" />
-      <p className="mt-2 font-mono text-xs uppercase tracking-wider text-chrome">{closedPanel ? "Free shipping in Malaysia" : "Pre-order now · Free shipping in Malaysia"}</p>
+      <p className="mt-2 font-mono text-xs uppercase tracking-wider text-chrome">{closed ? "Free shipping in Malaysia" : "Order now · Free shipping in Malaysia"}</p>
 
       {colors.length > 0 && (
         <fieldset className="mt-8">
@@ -120,7 +138,7 @@ export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNu
         {sizeError && <p className="field-error">Choose a size first.</p>}
       </fieldset>
 
-      {closedPanel ? (
+      {closed ? (
         <div className="mt-7">{closedPanel}</div>
       ) : (
       <>
@@ -152,18 +170,19 @@ export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNu
             track("place_order", { currency: "MYR", value: (price * qty) / 100, items: [{ item_id: selected.id, item_name: product.name, item_variant: selected.size, quantity: qty }] });
           }}
         >
-          <IconWhatsApp size={18} /> Pre-order on WhatsApp
+          <IconWhatsApp size={18} /> Order on WhatsApp
         </a>
       ) : (
-        <p className="mt-3 border border-steel p-3 text-sm text-chrome">Pre-orders open soon.</p>
+        <p className="mt-3 border border-steel p-3 text-sm text-chrome">Orders open soon.</p>
       )}
       <p className="mt-3 text-xs leading-relaxed text-ash">
-        Opens WhatsApp with your size and quantity filled in. We&apos;ll reply to confirm your pre-order, shipping and payment.
+        Opens WhatsApp with your size and quantity filled in. We&apos;ll reply to confirm your order, shipping and payment.
       </p>
       </>
       )}
 
-      {guide && sizeChart && <SizeGuide chart={sizeChart} onClose={() => setGuide(false)} highlight={size} />}
+      {/* Rendered on <body> so the sticky product column can't trap it under the header. */}
+      {guide && sizeChart && createPortal(<SizeGuide chart={sizeChart} onClose={() => setGuide(false)} highlight={size} />, document.body)}
     </div>
   );
 }
@@ -183,7 +202,7 @@ export function SizeGuide({ chart, onClose, highlight }: { chart: SizeChart; onC
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center md:items-center" role="dialog" aria-modal="true" aria-labelledby="size-guide-title">
       <div className="animate-fade-in absolute inset-0 bg-black/75" onClick={onClose} />
-      <div className="animate-fade-up relative w-full max-w-lg border border-steel bg-void p-6 md:p-8">
+      <div className="animate-fade-up relative max-h-[92svh] w-full max-w-lg overflow-y-auto border border-steel bg-void p-6 md:p-8">
         <div className="flex items-start justify-between">
           <h2 id="size-guide-title" className="display text-5xl">
             Size guide
@@ -223,7 +242,36 @@ export function SizeGuide({ chart, onClose, highlight }: { chart: SizeChart; onC
             ))}
           </tbody>
         </table>
-        <p className="mt-5 text-xs leading-relaxed text-ash">Garment measurements. Small variations between pieces are normal. Between sizes? Message us and we&apos;ll help.</p>
+        <p className="mt-5 text-xs leading-relaxed text-ash">Garment measurements. Small variations between pieces are normal.</p>
+        {chart.fits && chart.fits.length > 0 && (
+          <>
+            <h3 className="eyebrow mt-7">Recommended fit</h3>
+            <table className="mt-2 w-full border-collapse font-mono text-sm">
+              <thead className="sr-only">
+                <tr>
+                  <th>Body</th>
+                  {chart.columns.map((c) => (
+                    <th key={c}>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {chart.fits.map((r) => (
+                  <tr key={r.label} className="border-t border-steel">
+                    <th className="py-3.5 pr-2 text-left font-sans text-[13px] font-bold uppercase tracking-wide">{r.label}</th>
+                    {r.values.map((v, i) => (
+                      <td key={i} className={cn("py-3.5 text-right", highlight === chart.columns[i] ? "text-bone" : "text-chrome")}>
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-3 text-xs leading-relaxed text-ash">An estimate. Where you fit two sizes, size down for a closer fit or up for a looser, wider drop.</p>
+          </>
+        )}
+        <p className="mt-5 text-xs leading-relaxed text-ash">Between sizes? Message us and we&apos;ll help.</p>
       </div>
     </div>
   );
