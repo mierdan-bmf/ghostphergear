@@ -79,7 +79,7 @@ const sizeChart = {
   // Recommended fit by body height and weight (an estimate)
   fits: [
     { label: "Height (cm)", values: ["160–173", "173–177", "178–185"] },
-    { label: "Weight (kg)", values: ["45–70", "60–80", "65–85"] },
+    { label: "Weight (kg)", values: ["45–70", "60–80", "65–90"] },
   ],
 };
 
