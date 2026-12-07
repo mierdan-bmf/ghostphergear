@@ -21,14 +21,20 @@ export default async function HomePage() {
   const bestSellers = products.filter((p) => p.isBestSeller);
   // "Haunt the weights" photos. pos = which part of the photo stays in view when cropped.
   const gymShots: { src: string; alt: string; pos?: string }[] = [
+    { src: "/images/gym-rack-reach.jpg", alt: "Posing at the squat rack under neon lights, leg print showing", pos: "20% 50%" },
     { src: "/images/street-night-rooftop.jpg", alt: "Infernal Chaos sweatpants worn on a rooftop at night, cap in hand" },
     { src: "/images/gym-stance.jpg", alt: "Infernal Chaos sweatpants worn in the gym, hands on hips" },
+    { src: "/images/gym-dumbbell-pose.jpg", alt: "Standing at the dumbbell rack, wordmark and leg print" },
     { src: "/images/street-night-wall.jpg", alt: "Front print and wordmark against a concrete wall", pos: "0% 50%" },
     { src: "/images/gym-mirror-duo.jpg", alt: "Two lifters in Infernal Chaos sweatpants, mirror shot" },
+    { src: "/images/gym-rack-flex.jpg", alt: "Back double-biceps flex at the squat rack, leg print from behind", pos: "15% 50%" },
     { src: "/images/street-night-back.jpg", alt: "Wordmark and leg print, worn on a rooftop at night" },
     { src: "/images/gym-curls.jpg", alt: "Infernal Chaos sweatpants worn between sets at the dumbbell rack" },
+    { src: "/images/gym-mirror-pair.jpg", alt: "Two lifters in Infernal Chaos sweatpants, gym mirror selfie" },
+    { src: "/images/gym-rack-stand.jpg", alt: "Standing by the loaded barbell, side leg print", pos: "15% 50%" },
     { src: "/images/street-night-motion.jpg", alt: "Leg print in motion at night" },
     { src: "/images/gym-flex.jpg", alt: "Front sigil print on the leg, worn in the gym" },
+    { src: "/images/gym-portrait.jpg", alt: "Portrait at the dumbbell racks, wordmark on the leg" },
     { src: "/images/gym-side.jpg", alt: "Side view of the sweatpants at the dumbbell rack" },
   ];
 
@@ -208,7 +214,7 @@ export default async function HomePage() {
             View the pant
           </Link>
         </div>
-        {/* Phones: swipe sideways. Desktop: 5 across, ending with a link tile. */}
+        {/* Phones: swipe sideways. Desktop: rows of 5. */}
         <div className="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 md:pb-0">
           {gymShots.map((g) => (
             <div key={g.src} className="group relative aspect-[9/16] w-[46%] shrink-0 snap-start overflow-hidden bg-iron md:w-auto">
@@ -222,14 +228,6 @@ export default async function HomePage() {
               />
             </div>
           ))}
-          <Link
-            href="/products/infernal-chaos-wide-leg-sweatpants"
-            className="group relative flex aspect-[9/16] w-[46%] shrink-0 snap-start flex-col justify-end border border-steel bg-iron p-5 transition-colors hover:border-chrome md:w-auto"
-          >
-            <span className="eyebrow">Collection 01</span>
-            <span className="display mt-3 text-3xl md:text-4xl">View the pant</span>
-            <IconArrow size={20} className="mt-4 transition-transform group-hover:translate-x-1" />
-          </Link>
         </div>
         <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-ash md:hidden">Swipe for more →</p>
       </section>
