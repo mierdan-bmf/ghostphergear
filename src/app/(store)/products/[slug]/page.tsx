@@ -44,12 +44,17 @@ export default async function ProductPage({ params }: { params: Params }) {
     .slice(0, 4);
 
   const fmt = (sen: number) => `RM ${(sen / 100).toFixed(sen % 100 ? 2 : 0)}`;
-  const shippingSummary = [
-    `Malaysia: ${SHIPPING.malaysiaSen === 0 ? "free" : fmt(SHIPPING.malaysiaSen)}`,
-    ...(SHIPPING.quoteInternational
-      ? ["Outside Malaysia: shipping is quoted on WhatsApp for your country before you pay"]
-      : SHIPPING.international.map((r) => `${r.region}: ${fmt(r.priceSen)} per pair`)),
-  ].join("\n");
+  const my = SHIPPING.malaysiaSen;
+  const shippingSummary =
+    my === null && SHIPPING.quoteInternational
+      ? "Shipping is quoted on WhatsApp for your address before you pay, in Malaysia and overseas."
+      : [
+          `Malaysia: ${my === null ? "quoted on WhatsApp before you pay" : my === 0 ? "free" : fmt(my)}`,
+          ...(SHIPPING.quoteInternational
+            ? ["Outside Malaysia: shipping is quoted on WhatsApp for your country before you pay"]
+            : SHIPPING.international.map((r) => `${r.region}: ${fmt(r.priceSen)} per pair`)),
+        ].join("\n");
+  const shippingNote = my === 0 ? "Free shipping in Malaysia" : my === null ? "Shipping quoted on WhatsApp" : `Shipping in Malaysia ${fmt(my)}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -134,6 +139,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                 sizeOrder={sortSizes(product.sizes)}
                 sizeChart={sizeChart}
                 whatsappNumber={settings.whatsappNumber}
+                shippingNote={shippingNote}
                 productUrl={siteUrl(`/products/${product.slug}`)}
                 initialOpen={isLaunched()}
                 opensAt={LAUNCH.ordersOpen === "auto" ? LAUNCH.opensAt : null}

@@ -42,7 +42,9 @@ export function isLaunched(now = Date.now()) {
 // EasyParcel, Dec 2026) plus a buffer for packaging and surcharges, so you never lose
 // on postage. Rate found → charged:
 export const SHIPPING = {
-  malaysiaSen: 0, // 0 = free
+  // null: Malaysia shipping is quoted on WhatsApp. 0: free. Or a flat price in sen
+  // (e.g. 800 = RM 8). FAQ and policy text in settings.ts say it is quoted on WhatsApp.
+  malaysiaSen: null as number | null,
   // true: the site says overseas shipping is quoted on WhatsApp and hides the
   // prices below. Keep them as your guide when quoting. false: show them.
   quoteInternational: true,

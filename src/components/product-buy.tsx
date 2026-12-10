@@ -18,6 +18,8 @@ type Props = {
   sizeOrder: string[];
   sizeChart: SizeChart | null;
   whatsappNumber: string;
+  /** Short shipping line under the price. */
+  shippingNote?: string;
   productUrl: string;
   /** Shown instead of the quantity and order button until orders open. */
   closedPanel?: React.ReactNode;
@@ -29,7 +31,7 @@ type Props = {
 
 // Nothing is bought on the website. The customer picks a size and quantity, and
 // WhatsApp opens with the order already written out.
-export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNumber, productUrl, closedPanel, initialOpen = true, opensAt = null }: Props) {
+export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNumber, productUrl, closedPanel, initialOpen = true, opensAt = null, shippingNote = "" }: Props) {
   const [open, setOpen] = useState(initialOpen);
   // Open orders the moment the countdown reaches 0, without a page reload.
   useEffect(() => {
@@ -76,7 +78,7 @@ export function ProductBuy({ product, variants, sizeOrder, sizeChart, whatsappNu
   return (
     <div>
       <Price sen={price} compareAt={product.compareAtSen} className="font-mono text-xl" />
-      <p className="mt-2 font-mono text-xs uppercase tracking-wider text-chrome">{closed ? "Free shipping in Malaysia" : "Order now · Free shipping in Malaysia"}</p>
+      <p className="mt-2 font-mono text-xs uppercase tracking-wider text-chrome">{[closed ? null : "Order now", shippingNote || null].filter(Boolean).join(" · ")}</p>
 
       {colors.length > 0 && (
         <fieldset className="mt-8">

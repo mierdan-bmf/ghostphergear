@@ -153,7 +153,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     },
     {
       q: "Do you ship internationally?",
-      a: "Yes. Shipping is free within Malaysia. For other countries, message us on WhatsApp and we'll quote the shipping cost for your country before you pay. International orders may be charged import duties or taxes by the destination country.",
+      a: "Yes. We ship from Malaysia, locally and overseas. Message us on WhatsApp and we'll quote the shipping cost to your address before you pay. International orders may be charged import duties or taxes by the destination country.",
     },
     {
       q: "How do I find my size?",
@@ -172,7 +172,7 @@ export const DEFAULT_POLICIES: Policies = {
 We ship from Malaysia to Malaysia and worldwide. If you're not sure whether we deliver to your country, ask us on WhatsApp before ordering.
 
 ## Shipping costs
-Shipping is free within Malaysia. For orders outside Malaysia, we quote the shipping cost on WhatsApp based on your country and order, and you agree to it before paying.
+We quote the shipping cost on WhatsApp based on your address and order, in Malaysia and overseas, and you agree to it before paying.
 
 ## Processing time
 Orders are packed within 3 business days after payment is confirmed. Orders are not shipped until payment is confirmed.
@@ -263,7 +263,7 @@ export const getContent = cache(async (): Promise<SiteContent> => {
   const c = DEFAULT_CONTENT;
   return {
     ...c,
-    promoBar: { ...c.promoBar, text: "Infernal Chaos is out now. Order on WhatsApp · Free shipping in Malaysia.", href: c.hero.ctaHref },
+    promoBar: { ...c.promoBar, text: "Infernal Chaos is out now. Order on WhatsApp.", href: c.hero.ctaHref },
     hero: { ...c.hero, eyebrow: "Collection 01 — Infernal Chaos · Out now", ctaLabel: "Order now" },
     faq: c.faq.map((f) =>
       f.q === "When does Infernal Chaos drop?"
